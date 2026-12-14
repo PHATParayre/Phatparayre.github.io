@@ -1,5 +1,5 @@
 # PFMTVB
 
-Parayre Family Media | Tout Va Bien.
+Parayre Family Media | Tout Va Bien — the family's daily newsletter app.
 
-The family news app. Content is private and lives behind a login; this repository only holds the app itself.
+Live at https://phatparayre.github.io

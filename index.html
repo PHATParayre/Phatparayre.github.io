@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PFMTVB</title>
+<meta name="claude:search" content="A personalised family morning newspaper in French with an English switch. A yellow announcement bar sits under a red masthead; the front page puts a map of where everyone is at the centre, the reader's own weather and a commentary comparing it with yesterday on the left, and a comment of the day built around yesterday's family chat photos on the right. Tapping another dot on the map shows that place's weather. Below come a fun fact, a long read, a finance newsletter digest and news picked for the reader's career, including deal tables with highlighted rows. Laid out like a broadsheet front page.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PFMTVB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#151515;--muted:#5d5d5d;--line:#e3ded7;--rule:#151515;--card:#f4f3f0;--red:#c8102e;--sea:#2b78c6;--land:#eef3f9;--sun:#ffe9a6;--sunink:#4d3900;--ft:#f2efe8;--up:#0a7d3b;--down:#c8102e;--gold:#f2b705}
+:root[data-theme=dark]{--bg:#121212;--ink:#f1f1f1;--muted:#a9a9a9;--line:#2e2e2e;--rule:#e9e9e9;--card:#1c1c1c;--red:#e0384f;--sea:#164a7f;--land:#dce6f2;--sun:#3a3112;--sunink:#ffd87a;--ft:#22201c;--up:#4cc47e;--down:#ff6b7d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--ink:#f1f1f1;--muted:#a9a9a9;--line:#2e2e2e;--rule:#e9e9e9;--card:#1c1c1c;--red:#e0384f;--sea:#164a7f;--land:#dce6f2;--sun:#3a3112;--sunink:#ffd87a;--ft:#22201c;--up:#4cc47e;--down:#ff6b7d}}
+:root{--f-head:'Roboto Slab',Georgia,serif;--f-body:Lora,Georgia,serif;--f-quote:Lora,Georgia,serif;--s-quote:italic;--w-quote:400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-head);font-synthesis:none;font-variant-numeric:lining-nums;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.note{font-size:13px;line-height:1.45;color:var(--muted)}
+a{color:inherit;text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.readers{background:#1b1b1b;color:#fff;padding:8px 0}
+.readers .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto}
+.readers span{font-size:13px;opacity:.8;white-space:nowrap;flex:none}
+#reader-btns{display:flex;gap:8px;flex:none}
+.readers button{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.readers button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#151515}
+
+.mast{background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 0 12px;border-bottom:3px solid var(--rule)}
+.mast .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.mast h1{grid-column:1/3;margin:0;line-height:0}
+.logo{display:block;height:clamp(64px,15vw,104px);width:auto;max-width:100%}
+.tagline{grid-column:1/-1;margin:2px 0 0;font-family:'Archivo Black','Arial Black',sans-serif;font-size:13px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;font-synthesis:none;line-height:1.3;color:var(--ink)}
+.dateline{grid-column:1/-1;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;justify-self:end}
+.lang button{border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px;min-width:46px;min-height:44px;padding:0 12px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:980px){.mast .wrap{grid-template-columns:1fr auto 1fr}.mast h1{grid-column:2;justify-self:center}.lang{grid-column:3;grid-row:1}.dateline,.tagline{text-align:center}}
+</style>
+<nav class="readers" id="readers" hidden><div class="wrap"><span id="t-readas">Aperçu : lire en tant que</span><div id="reader-btns"></div></div></nav>
+<header class="mast"><div class="wrap">
+  <h1 class="logo-h"><img id="logo" class="logo" src="logo.webp" alt="PFMTVB Daily News" width="791" height="300"></h1>
+  <div class="lang" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  <p class="tagline">Parayre Family Media | Tout Va Bien</p>
+  <div class="dateline" id="dateline"></div>
+</div></header>
+
+<style>
+.annbar{background:var(--sun);color:var(--sunink);padding:10px 0}
+.annbar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.annbar .lab{font-family:var(--f-head);font-synthesis:none;font-weight:800;font-size:19px}
+#ann{display:flex;flex-wrap:wrap;gap:6px 18px;flex:1 1 320px}
+#ann span{font-size:16px;font-weight:500}
+#ann b{font-weight:700}
+#ann i{font-style:normal;font-size:12px;font-weight:700;opacity:.75}
+details.send>summary{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;font-weight:700;font-size:15px;cursor:pointer;list-style:none;white-space:nowrap}
+details.send>summary::-webkit-details-marker{display:none}
+.sendpanel{background:var(--card);padding:16px 0;border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px;max-width:640px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input,textarea{font-size:16px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+textarea{min-height:88px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.btn{min-height:48px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:0 22px;justify-self:start}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#sent{display:grid;gap:6px;margin-top:10px;max-width:640px}
+#sent div{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px}
+</style>
+<div class="annbar"><div class="wrap"><span class="lab" id="t-ann">Annonces</span><div id="ann"></div><details class="send" id="send"><summary id="t-send">+ Envoyer une annonce</summary></details></div></div>
+<div class="sendpanel" id="sendpanel" hidden><div class="wrap">
+<form id="f">
+  <div class="row2"><label><span id="l-who">De la part de</span><input id="i-who" autocomplete="name" required></label><label><span id="l-day">Pour quel jour ?</span><input id="i-day" type="date" required></label></div>
+  <label><span id="l-msg">Votre annonce</span><textarea id="i-msg" required></textarea></label>
+  <button class="btn" id="b-send">Envoyer</button>
+  <p class="note" id="f-note"></p>
+</form>
+<div id="sent"></div>
+</div></div>
+
+<main id="main">
+
+<style>
+.front{padding:20px 0 26px;border-bottom:4px double var(--rule)}
+.fp{display:grid;gap:22px}
+.kick{font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px}
+.fp h2{font-size:clamp(24px,3.2vw,32px);font-weight:800;margin-bottom:10px}
+.mapcol h2{text-align:center}
+.map{width:100%;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--sea);display:block;touch-action:manipulation}
+.map text{font-family:var(--f-body);pointer-events:none}
+.map g.pin{cursor:pointer;outline:none}
+.map g.pin:focus-visible rect{stroke:var(--sea)}
+.maphint{text-align:center;margin-top:8px}
+.wxcol .city{font-family:var(--f-head);font-synthesis:none;font-size:30px;font-weight:800;line-height:1.05}
+.wxcol .who{font-size:13px;color:var(--muted);margin-top:2px}
+.big{display:flex;align-items:flex-end;gap:12px;margin:10px 0 6px}
+.big b{font-family:var(--f-head);font-synthesis:none;font-variant-numeric:lining-nums;font-size:76px;line-height:.9;font-weight:800}
+.big span{font-size:14px;color:var(--muted);padding-bottom:6px;line-height:1.35}
+.grid5{display:grid;grid-template-columns:5em repeat(5,minmax(0,1fr));align-items:center;row-gap:3px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:8px 0 12px}
+.grid5 .lab{text-align:left;font-size:12px;color:var(--muted)}
+.grid5 .h{font-size:12px;font-weight:700;color:var(--muted)}
+.grid5 .t{font-size:18px;font-weight:700}
+.grid5 .f{font-size:14px}
+.grid5 .c{font-size:12px;color:var(--muted)}
+.grid5 .r{font-size:13px;font-weight:600;color:#1d67b3;line-height:1.15}.grid5 .r small{display:block;font-size:11px;font-weight:500}
+.grid5 .w{font-size:13px}
+:root[data-theme=dark] .grid5 .r{color:#8cc2ff}
+.wxtext{font-family:var(--f-quote);font-style:var(--s-quote);font-weight:var(--w-quote);font-size:19px;line-height:1.4;margin:0}
+.back{margin-top:12px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-weight:600}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.collage figure{margin:0;position:relative}
+.collage figure:first-child{grid-column:1/-1}
+.collage img,.collage svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--card)}
+.collage figcaption{font-size:12px;color:var(--muted);margin-top:3px}
+.comtext{font-family:var(--f-quote);font-size:19px;line-height:1.45;margin:12px 0 6px}
+.tagx{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--card);color:var(--muted)}
+@media(min-width:640px){.fp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mapcol{grid-column:1/-1}.comcol{border-left:1px solid var(--line);padding-left:22px}}
+@media(min-width:1000px){.fp{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr)}.mapcol{grid-column:auto;order:2;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 22px}.wxcol{order:1}.comcol{order:3;border-left:0;padding-left:0}.map{aspect-ratio:auto;height:clamp(440px,64vh,660px)}}
+</style>
+<section class="front"><div class="wrap"><div class="fp">
+  <div class="mapcol"><svg class="map" id="map" role="group" aria-label="Carte"></svg><p class="note maphint" id="maphint"></p></div>
+  <div class="wxcol" aria-live="polite"><div class="kick" id="wx-kick"></div><div class="city" id="wx-city"></div><div class="who" id="wx-who"></div><div id="wx-body"></div><p class="note" id="wx-note"></p></div>
+  <div class="comcol"><div class="kick" id="com-kick">Le groupe WhatsApp</div><h2 id="t-com">Le commentaire du jour</h2><div class="collage" id="collage"></div><p class="comtext" id="comtext"></p><p class="note" id="com-src"></p></div>
+</div></div></section>
+
+<style>
+.sec{padding:30px 0;border-bottom:1px solid var(--line)}
+.sec .in{max-width:780px}
+.sec h2{font-size:27px;font-weight:800;margin:0 0 14px;padding-top:10px;border-top:3px solid var(--rule)}
+.fact{background:var(--card);border-radius:6px;padding:18px 20px;font-size:18px;line-height:1.5}
+.fact .note{margin-top:8px}
+.ft{background:var(--ft);border-radius:6px;padding:18px 20px}
+.ft h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.ft p{margin:0 0 8px;font-size:17px}
+.list article{padding:14px 0;border-top:1px solid var(--line)}
+.list article:first-child{border-top:0;padding-top:0}
+.list .lab{font-size:13px;font-weight:700;color:var(--red)}
+.list .op{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+.list h3{font-size:21px;font-weight:800;margin:4px 0 6px}
+.list p{margin:0;font-size:17px}
+.list .src{font-size:13px;color:var(--muted);margin-top:6px}
+.bul{margin:6px 0 0;padding-left:20px;font-size:17px}.bul li{margin:4px 0}
+.ft .lab{font-size:13px;font-weight:700;color:var(--red)}
+.list h3.reg{font-size:22px;margin:22px 0 2px;padding-top:12px;border-top:2px solid var(--rule)}
+.regbox:first-child h3.reg{margin-top:0;padding-top:0;border-top:0}
+.regbox article:first-of-type{border-top:0;padding-top:6px}
+.ft h3{font-size:24px;font-weight:800;line-height:1.2;margin:4px 0 10px}
+.ft p{margin:0 0 12px;font-size:17px}
+.ft .src,.list .src{font-size:13px;color:var(--muted)}
+.ft .src a,.list .src a{color:inherit}
+table.mk{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+.mk th,.mk td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mk th:first-child,.mk td:first-child{text-align:left;white-space:normal}
+.mk th{font-size:13px;color:var(--muted);font-weight:600}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+</style>
+<section class="sec" id="s-fact"><div class="wrap"><div class="in"><h2 id="t-fact">Le saviez-vous ?</h2><div class="fact" id="fact"></div></div></div></section>
+<section class="sec" id="s-ft"><div class="wrap"><div class="in"><h2 id="t-ft">Le grand sujet du jour</h2><div class="ft" id="ft"></div></div></div></section>
+<section class="sec" id="s-mz"><div class="wrap"><div class="in"><h2 id="t-mz">Le Morning Zapping</h2><div class="list" id="mz"></div><h3 id="t-mk" style="font-size:21px;margin-top:18px">Les marchés</h3><div class="scroll"><table class="mk" id="mk"></table></div><p class="note" id="mz-src"></p></div></div></section>
+
+<style>
+#s-me{border-bottom:0}
+#s-me .topic{font-size:15px;font-weight:600;color:var(--muted);margin:-8px 0 16px}
+#s-me .intro{font-size:16px;margin:0 0 12px}
+table.deals{width:100%;border-collapse:collapse;font-size:15px}
+.deals th{font-size:13px;color:var(--muted);font-weight:600;text-align:left;padding:8px;border-bottom:1.5px solid var(--line)}
+.deals td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.deals td.d{white-space:nowrap;color:var(--muted)}
+.deals td.v{white-space:nowrap;font-weight:700;text-align:right}
+.deals th.v{text-align:right}
+.deals tr.hl td{background:var(--sun);color:var(--sunink)}
+.deals .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--sunink);color:var(--sun)}
+.deals a{text-decoration:none}
+.deals a:hover{text-decoration:underline}
+@media(max-width:600px){.deals thead{display:none}.deals tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.deals td{border:0;padding:0}.deals td.d{grid-row:1}.deals td.x{grid-column:1/-1}.deals td.ty{grid-column:2;grid-row:1;font-size:13px;color:var(--muted)}.deals td.v{grid-row:1}.deals tr.hl{background:var(--sun);color:var(--sunink);border-radius:8px;padding:10px}.deals tr.hl td{background:none}}
+</style>
+<section class="sec" id="s-me"><div class="wrap"><div class="in"><h2 id="t-me"></h2><p class="topic" id="me-topic"></p><div id="me"></div></div></div></section>
+
+</main>
+
+<style>
+footer{padding:26px 0 calc(34px + env(safe-area-inset-bottom));border-top:4px double var(--rule)}
+footer .wrap{display:grid;gap:12px;max-width:780px}
+#notif-help{font-size:15px;background:var(--card);border-radius:12px;padding:12px 14px;display:none}
+</style>
+<footer><div class="wrap">
+  <button class="btn ghost" id="b-notif">Activer les notifications</button>
+  <div id="notif-help"></div>
+  <p class="note" id="credits"></p>
+</div></footer>
+
+
+<style>
+#login{position:fixed;inset:0;background:var(--red);color:#fff;display:none;place-items:center;padding:24px;z-index:9;overflow:auto}
+#login form{background:var(--bg);color:var(--ink);max-width:380px;width:100%;border-radius:14px;padding:18px}
+#login h1{font-size:34px;color:var(--red)}
+.who-pick{display:flex;flex-wrap:wrap;gap:8px}
+.who-pick button{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-weight:600}
+.who-pick button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<div id="login"><form id="lf"><h1 id="lg-t" style="margin:0;line-height:0"><img class="logo" src="logo.webp" alt="PFMTVB Daily News" width="791" height="300" style="height:72px;margin:0 auto"></h1><div><div id="lg-name" style="font-size:14px;font-weight:600;margin-bottom:6px">Qui êtes-vous ?</div><div class="who-pick" id="lg-who"></div></div><label><span id="lg-code">Code famille</span><input id="lg-c" autocomplete="off" required></label><button class="btn" id="lg-b">Entrer</button><p class="note" id="lg-e"></p></form></div>
+
+<script>
+{
+const PREVIEW = false;
+const CONFIG = {"api": "https://qrbqsoltvtwcygnyywza.supabase.co/functions/v1/api", "vapid": "BFYxQunq4BA9ornJazsCsCNqznHd2tqNHjAtTp1oBfnRIWVlpQykwa_srxnpQQtHvCW-yq5Hvn1KhTZeejFje-Q", "members": [{"id": "papa", "name": {"fr": "Papa", "en": "Dad"}, "home": {"city": {"fr": "Londres", "en": "London"}, "lat": 51.5074, "lon": -0.1278}}, {"id": "maman", "name": {"fr": "Maman", "en": "Mum"}, "home": {"city": {"fr": "Londres", "en": "London"}, "lat": 51.5074, "lon": -0.1278}}, {"id": "salome", "name": {"fr": "Salome", "en": "Salome"}, "home": {"city": {"fr": "Londres", "en": "London"}, "lat": 51.5074, "lon": -0.1278}}, {"id": "daphne", "name": {"fr": "Daphne", "en": "Daphne"}, "home": {"city": {"fr": "Paris", "en": "Paris"}, "lat": 48.8566, "lon": 2.3522}}, {"id": "archibald", "name": {"fr": "Archibald", "en": "Archibald"}, "home": {"city": {"fr": "Londres", "en": "London"}, "lat": 51.5074, "lon": -0.1278}}, {"id": "mae", "name": {"fr": "Mae", "en": "Mae"}, "home": {"city": {"fr": "Londres", "en": "London"}, "lat": 51.5074, "lon": -0.1278}}]};
+let ED = null;
+let MAP = null;
+const SAMPLE_WX = null;
+
+const T = {
+fr:{brand:'PFMTVB',bday:n=>`C'est l'anniversaire de ${n} aujourd'hui, pensez à lui écrire !`,bdayYou:n=>`Joyeux anniversaire, ${n} !`,hello:n=>`Bonjour ${n}`,readAs:'Aperçu : lire en tant que',ann:'Annonces',annNone:"Pas d'annonce aujourd'hui.",kinds:{birthday:'Anniversaire',memory:'Souvenir',shoutout:'Annonce',info:'À noter'},from:'de',send:'+ Envoyer une annonce',who:'De la part de',day:'Pour quel jour ?',msg:'Votre annonce',btn:'Envoyer',sentOk:'Merci ! Votre annonce paraîtra le ',sentLocal:"Aperçu : l'annonce est gardée sur cet appareil. L'envoi à la famille sera branché avec le serveur.",map:'Où est tout le monde ce matin',mapHint:'Touchez un point pour voir la météo de chacun.',wxMine:'La météo chez vous',wxThere:c=>`La météo à ${c}`,back:'← Ma météo',max:'max',feels:'Ressenti',hrs:['9h','12h','15h','18h','21h'],temp:'Temp.',clouds:'Nuages',wxWait:'Chargement de la météo…',wxFail:"Météo indisponible pour l'instant.",wxSample:"Exemple dans cet aperçu : dans l'app, la météo se charge en direct.",placesSample:"Positions d'exemple : dans l'app, elles viennent de Find My.",tempTxt:(di,n,s)=>{const tp=[`Nettement plus frais qu'hier (−${n}°)`,`Un peu plus frais qu'hier (−${n}°)`,`Températures proches d'hier`,`Un peu plus doux qu'hier (+${n}°)`,`Nettement plus doux qu'hier (+${n}°)`][di];return s>=0?`${tp}, le vent ayant tourné ${['au nord','au nord-est',"à l'est",'au sud-est','au sud','au sud-ouest',"à l'ouest",'au nord-ouest'][s]}.`:`${tp}.`;},dirOf:['de nord','de nord-est',"d'est",'de sud-est','de sud','de sud-ouest',"d'ouest",'de nord-ouest'],vent(s){return `le vent${s>=0?' '+this.dirOf[s]:''}`;},upto:(w,g)=>`jusqu'à ${w} km/h${g?`, rafales à ${g} km/h`:''}`,windColder(same,s,w,g,f,h){return same?`Mais ça paraîtra plus froid qu'hier : ${this.vent(s)} se renforce (${this.upto(w,g)}) et fera tomber le ressenti à ${f}° vers ${h}.`:`Mais ${this.vent(s)}, qui se renforce (${this.upto(w,g)}), gommera cette douceur : ressenti ${f}° vers ${h}.`;},windMore(s,w,g,f,h){const v=this.vent(s);return `${v[0].toUpperCase()+v.slice(1)}, qui se renforce (${this.upto(w,g)}), accentuera la fraîcheur : ressenti ${f}° vers ${h}.`;},windTurned(colder,w,g,f,h){return colder?`Il se renforce (${this.upto(w,g)}) et accentuera la fraîcheur : ressenti ${f}° vers ${h}.`:`Mais il se renforce (${this.upto(w,g)}) et fera baisser le ressenti : ${f}° vers ${h}.`;},windTurnedWindy(w,g,f,h){return `Il souffle fort (${this.upto(w,g)}) : ressenti ${f}° vers ${h}.`;},windLess:'Le vent faiblit par rapport à hier : le ressenti sera plus proche de la température réelle.',windy(s,w,g,f,h){return `Vent${s>=0?' '+this.dirOf[s]:''} soutenu (${this.upto(w,g)}) : ressenti ${f}° vers ${h}.`;},rain:(ri,p,h,sn)=>(sn?['Pas de neige prévue.',`Quelques flocons possibles (${p} %).`,`Neige probable vers ${h} (${p} %).`]:['Pas de pluie prévue.',`Quelques averses possibles (${p} %).`,`Pluie probable vers ${h} (${p} %).`])[ri],snowL:'Neige',skyShort:['dégagé','éclaircies','nuageux','couvert'],rainL:'Pluie',windL:'Vent km/h',comKick:'Le groupe WhatsApp',com:'Nouvelles de la famille',comSrc:"D'après les photos partagées hier sur le groupe WhatsApp de la famille.",comNone:"Les photos d'hier et leur commentaire apparaîtront ici.",away:'Loin de chez soi',awayIn:(n,c)=>`${n}, à ${c}`,sample:'Exemple',fact:'Le saviez-vous ?',src:'Source',ft:'Le grand sujet du jour',ftNone:'Le grand sujet du jour arrivera ici chaque matin.',srcs:'Sources',mz:'Le Morning Zapping',mzBrief:'En bref',mzWorld:'Monde',mzFrance:'France',mzFull:'Lire le numéro complet →',opinion:'',mk:'Les marchés',mkCols:['Marché','Niveau','Séance'],me:n=>`Pour toi, ${n}`,dealCols:['Date','Opération','Type','Montant'],undisclosed:'n.c.',read:'Lire',notif:'Activer les notifications',notifOn:'Notifications activées',notifIOS:"Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ». Ouvrez ensuite PFMTVB depuis l'écran d'accueil et revenez ici.",notifPrev:"Les notifications fonctionneront dans l'app installée sur le téléphone.",credits:'Météo : Open-Meteo · Carte : Natural Earth',lgName:'Qui êtes-vous ?',lgCode:'Code famille',lgBtn:'Entrer',lgErr:'Code incorrect.',sep:' : ',map_label:'Carte de la famille'},
+en:{brand:'PFMTVB',bday:n=>`It's ${n}'s birthday today, send a message!`,bdayYou:n=>`Happy birthday, ${n}!`,hello:n=>`Good morning, ${n}`,readAs:'Preview: read as',ann:'Announcements',annNone:'No announcements today.',kinds:{birthday:'Birthday',memory:'Remembering',shoutout:'Shoutout',info:'Note'},from:'from',send:'+ Send an announcement',who:'From',day:'For which day?',msg:'Your announcement',btn:'Send',sentOk:'Thanks! Your announcement will appear on ',sentLocal:'Preview: the announcement is kept on this device. Sending it to the family will be switched on with the server.',map:'Where everyone is this morning',mapHint:"Tap a dot to see that place's weather.",wxMine:'Your weather',wxThere:c=>`Weather in ${c}`,back:'← My weather',max:'high',feels:'Feels like',hrs:['9am','12pm','3pm','6pm','9pm'],temp:'Temp',clouds:'Cloud',wxWait:'Loading the weather…',wxFail:'Weather unavailable for now.',wxSample:'Example in this preview: in the app, the weather loads live.',placesSample:'Example locations: in the app, they come from Find My.',tempTxt:(di,n,s)=>{const tp=[`Much colder than yesterday (−${n}°)`,`A little colder than yesterday (−${n}°)`,`Much the same temperatures as yesterday`,`A little warmer than yesterday (+${n}°)`,`Much warmer than yesterday (+${n}°)`][di];return s>=0?`${tp}, with the wind now from the ${['north','north-east','east','south-east','south','south-west','west','north-west'][s]}.`:`${tp}.`;},adj:['northerly','north-easterly','easterly','south-easterly','southerly','south-westerly','westerly','north-westerly'],wnd(s){return s>=0?`${/^[aeiou]/.test(this.adj[s])?'an':'a'} ${this.adj[s]} wind`:'the wind';},upto:(w,g)=>`up to ${w} km/h${g?`, gusting to ${g} km/h`:''}`,windColder(same,s,w,g,f,h){return same?`But it will feel colder than yesterday: ${this.wnd(s)} is picking up (${this.upto(w,g)}) and will bring the feels-like down to ${f}° around ${h}.`:`But ${this.wnd(s)} picking up (${this.upto(w,g)}) will cancel out the milder air: feels like ${f}° around ${h}.`;},windMore(s,w,g,f,h){const v=this.wnd(s);return `${v[0].toUpperCase()+v.slice(1)} picking up (${this.upto(w,g)}) will make it feel colder still: ${f}° around ${h}.`;},windTurned(colder,w,g,f,h){return colder?`It is picking up too (${this.upto(w,g)}), making it feel colder still: ${f}° around ${h}.`:`But it is picking up (${this.upto(w,g)}), pulling the feels-like down to ${f}° around ${h}.`;},windTurnedWindy(w,g,f,h){return `It is blowing hard (${this.upto(w,g)}): feels like ${f}° around ${h}.`;},windLess:'The wind is easing compared with yesterday, so it will feel closer to the actual temperature.',windy(s,w,g,f,h){return `Brisk ${s>=0?this.adj[s]+' ':''}wind (${this.upto(w,g)}): feels like ${f}° around ${h}.`;},rain:(ri,p,h,sn)=>(sn?['No snow expected.',`A chance of snow flurries (${p}%).`,`Snow likely around ${h} (${p}%).`]:['No rain expected.',`A chance of showers (${p}%).`,`Rain likely around ${h} (${p}%).`])[ri],snowL:'Snow',skyShort:['clear','sunny spells','cloudy','overcast'],rainL:'Rain',windL:'Wind km/h',comKick:'The WhatsApp group',com:'Family News',comSrc:"From yesterday's photos in the family WhatsApp group.",comNone:"Yesterday's photos and their commentary will appear here.",away:'Away from home',awayIn:(n,c)=>`${n}, in ${c}`,sample:'Example',fact:'Did you know?',src:'Source',ft:"Today's big story",ftNone:"Today's big story will appear here each morning.",srcs:'Sources',mz:'Le Morning Zapping',mzBrief:'In brief',mzWorld:'World',mzFrance:'France',mzFull:'Read the full issue in English (Google Translate) →',opinion:'',mk:'Markets',mkCols:['Market','Level','Session'],me:n=>`For you, ${n}`,dealCols:['Date','Deal','Type','Value'],undisclosed:'undisclosed',read:'Read',notif:'Turn on notifications',notifOn:'Notifications on',notifIOS:'On iPhone: tap Share, then “Add to Home Screen”. Then open PFMTVB from your home screen and come back here.',notifPrev:'Notifications will work in the app installed on the phone.',credits:'Weather: Open-Meteo · Map: Natural Earth',lgName:'Who are you?',lgCode:'Family code',lgBtn:'Enter',lgErr:'Wrong code.',sep:': ',map_label:'Family map'}
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = o => (o && typeof o === 'object') ? (o[lang] ?? o.fr ?? '') : (o ?? '');
+let lang = 'fr', token = null, reader = null, WX = null, sel = null;
+try { lang = localStorage.getItem('qp-lang') || 'fr'; token = localStorage.getItem('qp-token'); reader = localStorage.getItem('qp-reader'); } catch (e) {}
+
+const members = () => (ED && ED.members) || CONFIG.members || [];
+const mname = id => { const m = members().find(x => x.id === id); return m ? L(m.name) : id; };
+const myPlace = () => { const i = (ED.places || []).findIndex(p => (p.people || []).includes(reader)); return i < 0 ? 0 : i; };
+function localISO(d){ const z = n => String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+function fmtDate(iso, style){ const [y,m,d] = iso.split('-').map(Number); const o = style === 'long' ? {weekday:'long', day:'numeric', month:'long', year:'numeric'} : style === 'short' ? {day:'numeric', month:'short'} : {weekday:'long', day:'numeric', month:'long'}; const s = new Date(y, m-1, d).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', o); return style === 'short' ? s : s.charAt(0).toUpperCase() + s.slice(1); }
+function num(v, d){ return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {minimumFractionDigits:d, maximumFractionDigits:d}).format(v); }
+
+async function api(path, body){
+  const r = await fetch(`${CONFIG.api}/${path}`, {method: body ? 'POST' : 'GET', headers: {'content-type':'application/json', 'x-family-token': token || ''}, body: body ? JSON.stringify(body) : undefined});
+  if (r.status === 401) { try { localStorage.removeItem('qp-token'); } catch (e) {} showLogin(); throw new Error('auth'); }
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+
+function setStatic(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.brand;
+  for (const [id, k] of [['t-readas','readAs'],['t-ann','ann'],['t-send','send'],['l-who','who'],['l-day','day'],['l-msg','msg'],['b-send','btn'],['maphint','mapHint'],['com-kick','comKick'],['t-com','com'],['t-fact','fact'],['t-ft','ft'],['t-mz','mz'],['t-mk','mk'],['credits','credits'],['lg-name','lgName'],['lg-code','lgCode'],['lg-b','lgBtn']]) $(id).textContent = t[k];
+  $('map').setAttribute('aria-label', t.map_label);
+  for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  $('b-notif').textContent = (typeof Notification !== 'undefined' && Notification.permission === 'granted' && !PREVIEW) ? t.notifOn : t.notif;
+}
+
+// font options (preview: pick live; the app keeps the chosen pair)
+function renderReaders(){
+  if (!PREVIEW) return;
+  $('readers').hidden = false;
+  $('reader-btns').innerHTML = members().map(m => `<button data-id="${esc(m.id)}" aria-pressed="${m.id === reader}">${esc(L(m.name))}</button>`).join('');
+}
+
+function renderAnn(){
+  const t = T[lang], items = (ED.announcements || []).concat(PREVIEW ? localSent().filter(a => a.day === ED.date).map(a => ({kind:'shoutout', text:{fr:a.msg, en:a.msg}, from:a.who})) : []);
+  const txt = a => a.person ? (a.person === reader ? t.bdayYou(mname(a.person)) : t.bday(mname(a.person))) : L(a.text);
+  $('ann').innerHTML = items.length ? items.map(a => `<span><b>${esc(t.kinds[a.kind] || t.kinds.info)}${t.sep}</b>${esc(txt(a))}${a.from ? ` <i>(${esc(t.from)} ${esc(a.from)})</i>` : ''}${a.sample ? ` <i>· ${esc(t.sample)}</i>` : ''}</span>`).join('') : `<span>${esc(t.annNone)}</span>`;
+}
+
+const ART = {
+  dusk: u => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo"><defs><linearGradient id="dk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d5c"/><stop offset=".6" stop-color="#e2725b"/><stop offset="1" stop-color="#f6c177"/></linearGradient></defs><rect width="400" height="300" fill="url(#dk${u})"/><circle cx="292" cy="168" r="26" fill="#ffd9a0"/><path d="M0 205h40v-40h30v25h25v-62h20v62h30v-30h35v-52h15v52h40v-22h30v42h45v-36h25v36h40v95H0z" fill="#1f1d33"/><rect y="238" width="400" height="62" fill="#3a3561"/><path d="M0 252q100-7 200 0t200 0" stroke="#f6c177" stroke-width="3" fill="none" opacity=".6"/></svg>`,
+  tree: u => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo"><rect width="400" height="300" fill="#3b2a25"/><rect y="230" width="400" height="70" fill="#5a3f33"/><path d="M200 40l70 90h-30l60 70h-40l50 50H90l50-50h-40l60-70h-30z" fill="#2f6b4f"/><rect x="188" y="250" width="24" height="30" fill="#7a4b2e"/><path d="M200 22l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd166"/>${[[170,110],[232,128],[150,170],[250,182],[200,150],[180,215],[268,226],[130,228],[222,205]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${['#ffd166','#ef476f','#ffffff'][i%3]}"/>`).join('')}</svg>`,
+  palm: u => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo"><rect width="400" height="300" fill="#7cc4e8"/><circle cx="320" cy="70" r="34" fill="#ffe28a"/><rect y="190" width="400" height="110" fill="#d9774b"/><rect x="40" y="150" width="120" height="70" fill="#c65f38"/><path d="M70 220v-40a30 30 0 0 1 60 0v40z" fill="#8a3b22"/><path d="M262 300c4-70 2-120-6-170" stroke="#6b4a2b" stroke-width="10" fill="none"/><path d="M256 132c-30-22-60-20-80-6 26-4 50 2 80 6zM256 132c10-34 34-50 62-52-22 14-40 32-62 52zM256 132c34-10 62 0 80 20-28-10-54-14-80-20zM256 132c-24 6-44 24-52 48 16-20 32-34 52-48z" fill="#2f7d4f"/></svg>`,
+  alps: u => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo"><rect width="400" height="300" fill="#5aa9e6"/><circle cx="330" cy="62" r="28" fill="#fff3b0"/><path d="M0 215L72 118L118 168L196 66L262 158L326 98L400 170V300H0Z" fill="#8fa9c2"/><path d="M196 66L224 104L210 98L198 112L184 96L170 104ZM72 118L92 146L80 140L70 150L60 136ZM326 98L350 128L336 122L326 134L314 122L304 126Z" fill="#fff"/><path d="M0 238Q110 196 214 230T400 222V300H0Z" fill="#f3f7fb"/><path d="M0 262Q140 236 260 262T400 256V300H0Z" fill="#e3ecf5"/>${[[58,226],[84,234],[300,226],[328,232],[354,224]].map(([x, y]) => `<path d="M${x} ${y - 44}L${x + 16} ${y}H${x - 16}Z" fill="#2f5d3a"/><path d="M${x} ${y - 44}L${x + 7} ${y - 26}H${x - 7}Z" fill="#fff"/><rect x="${x - 2}" y="${y}" width="4" height="8" fill="#5b3a22"/>`).join('')}</svg>`,
+  table: u => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo"><rect width="400" height="300" fill="#e9dcc7"/><rect x="20" y="40" width="360" height="220" rx="16" fill="#f7f1e7"/><circle cx="130" cy="150" r="52" fill="#fff" stroke="#d9cbb5" stroke-width="4"/><circle cx="130" cy="150" r="30" fill="#e2a25a"/><circle cx="270" cy="150" r="52" fill="#fff" stroke="#d9cbb5" stroke-width="4"/><circle cx="270" cy="150" r="30" fill="#c8102e" opacity=".85"/><rect x="190" y="70" width="20" height="46" rx="6" fill="#b9d3e8"/><rect x="196" y="116" width="8" height="24" fill="#b9d3e8"/></svg>`
+};
+
+function renderCom(){
+  const t = T[lang], c = ED.comment;
+  if (!c || !(c.photos || []).length) { $('collage').innerHTML = ''; $('comtext').textContent = t.comNone; $('com-src').textContent = ''; return; }
+  $('collage').innerHTML = c.photos.slice(0, 3).map((p, i) => `<figure>${p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.caption))}" loading="lazy">` : (ART[p.art] || ART.dusk)(i)}${p.caption || p.from ? `<figcaption>${esc(L(p.caption))}${p.from ? ' · ' + esc(p.from) : ''}</figcaption>` : ''}</figure>`).join('');
+  $('comtext').textContent = L(c.text);
+  $('com-src').innerHTML = `${esc(t.comSrc)}${c.sample ? ` <span class="tagx">${esc(t.sample)}</span>` : ''}`;
+}
+
+function cloudIdx(c){ return c < 20 ? 0 : c < 50 ? 1 : c < 85 ? 2 : 3; }
+function avg(a, k){ return a.reduce((s, x) => s + x[k], 0) / a.length; }
+
+const tn = n => n < 0 ? '−' + Math.abs(n) : String(n);
+function renderWeather(){
+  const t = T[lang], places = ED.places || [];
+  if (sel === null || sel >= places.length) sel = myPlace();
+  const p = places[sel], mine = sel === myPlace();
+  if (!p) return;
+  $('wx-kick').textContent = mine ? t.wxMine : t.wxThere(L(p.city));
+  $('wx-city').textContent = L(p.city);
+  $('wx-who').innerHTML = (p.people || []).map(id => id === reader ? `<b>${esc(mname(id))}</b>` : esc(mname(id))).join(', ');
+  const anySample = places.some(x => x.sample);
+  $('wx-note').textContent = [anySample ? t.placesSample : '', (PREVIEW && SAMPLE_WX) ? t.wxSample : ''].filter(Boolean).join(' ');
+  const w = WX && WX[sel];
+  if (!w) { $('wx-body').innerHTML = `<p class="note">${esc(WX === false ? t.wxFail : t.wxWait)}</p>`; return; }
+  const top = w.today.reduce((a, b) => b.t > a.t ? b : a);
+  const d = Math.round(avg(w.today, 't') - avg(w.yest, 't')), ci = cloudIdx(avg(w.today, 'c'));
+  const di = d <= -3 ? 0 : d <= -1 ? 1 : d < 1 ? 2 : d < 3 ? 3 : 4;
+  // wind: only mentioned when it matters (feels-like, gusts, a change of direction behind a temperature change)
+  const gap = s => s.reduce((a, x) => a + (x.t - x.f), 0) / s.length, dG = gap(w.today) - gap(w.yest);
+  const wT = Math.max(...w.today.map(x => x.w)), wY = Math.max(...w.yest.map(x => x.w));
+  const gMax = Math.max(...w.today.map(x => x.g ?? 0)), gust = gMax >= 60 ? gMax : 0;
+  const sector = s => { let x = 0, y = 0; for (const v of s) { if (v.d == null) continue; const r = v.d * Math.PI / 180; x += v.w * Math.sin(r); y += v.w * Math.cos(r); } return (x || y) ? Math.round(((Math.atan2(x, y) * 180 / Math.PI + 360) % 360) / 45) % 8 : -1; };
+  const sT = sector(w.today), sY = sector(w.yest);
+  const turned = sT >= 0 && sY >= 0 && Math.min((sT - sY + 8) % 8, (sY - sT + 8) % 8) >= 2 && Math.abs(d) >= 2 && avg(w.today, 'w') >= 10;
+  const pk = w.today.reduce((a, b) => (b.t - b.f) > (a.t - a.f) ? b : a), pkH = t.hrs[w.today.indexOf(pk)];
+  let wind = '';
+  if (dG >= 2 && wT >= 20) wind = turned ? t.windTurned(d < 0, wT, gust, tn(pk.f), pkH) : d >= 0 ? t.windColder(d - dG <= -1, sT, wT, gust, tn(pk.f), pkH) : t.windMore(sT, wT, gust, tn(pk.f), pkH);
+  else if (dG <= -2 && wY >= 20) wind = t.windLess;
+  else if (wT >= 30 || gust) wind = turned ? t.windTurnedWindy(wT, gust, tn(pk.f), pkH) : t.windy(sT, wT, gust, tn(pk.f), pkH);
+  const wet = w.today.reduce((a, b) => b.r > a.r ? b : a), ri = wet.r >= 50 ? 2 : wet.r >= 20 ? 1 : 0;
+  const cold = Math.max(...w.today.map(x => x.t)) <= 1, sn = ri ? wet.t <= 1 : cold;
+  const text = [t.tempTxt(di, Math.abs(d), turned ? sT : -1), wind, t.rain(ri, wet.r, t.hrs[w.today.indexOf(wet)], sn)].filter(Boolean).join(' ');
+  $('wx-body').innerHTML = `<div class="big"><b>${tn(top.t)}°</b><span>${esc(t.max)}<br>${esc(t.feels)} ${tn(top.f)}° · ${esc(t.skyShort[ci])}</span></div>
+  <div class="grid5"><span></span>${t.hrs.map(h => `<span class="h">${esc(h)}</span>`).join('')}
+  <span class="lab">${esc(t.temp)}</span>${w.today.map(x => `<span class="t">${tn(x.t)}°</span>`).join('')}
+  <span class="lab">${esc(t.feels)}</span>${w.today.map(x => `<span class="f">${tn(x.f)}°</span>`).join('')}
+  <span class="lab">${esc(cold ? t.snowL : t.rainL)}</span>${w.today.map(x => `<span class="r">${x.r}%${cold && x.sf > 0 ? `<small>${esc(num(x.sf, 1))} cm</small>` : x.mm > 0 ? `<small>${esc(num(x.mm, 1))} mm</small>` : ''}</span>`).join('')}
+  <span class="lab">${esc(t.clouds)}</span>${w.today.map(x => `<span class="c">${x.c}%</span>`).join('')}</div>
+  <p class="wxtext">${esc(text)}${(PREVIEW && SAMPLE_WX) ? ` <span class="tagx" style="font-style:normal">${esc(t.sample)}</span>` : ''}</p>
+  ${mine ? '' : `<button class="back" id="b-back">${esc(t.back)}</button>`}`;
+  const bb = $('b-back'); if (bb) bb.addEventListener('click', () => { sel = myPlace(); renderWeather(); drawMap(); });
+}
+
+async function loadWx(){
+  if (PREVIEW) { WX = SAMPLE_WX; renderWeather(); return; }
+  try {
+    WX = await Promise.all((ED.places || []).map(async p => {
+      const u = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&hourly=temperature_2m,apparent_temperature,cloud_cover,precipitation_probability,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,snowfall&past_days=1&forecast_days=1&timezone=auto`;
+      const j = await (await fetch(u)).json(), h = j.hourly;
+      const win = (arr, i) => [arr[i - 1], arr[i], arr[i + 1]].map(v => v ?? 0);
+      const pick = day => [9,12,15,18,21].map(x => { const i = day * 24 + x; return {t: Math.round(h.temperature_2m[i]), f: Math.round(h.apparent_temperature[i]), c: Math.round(h.cloud_cover[i]), r: Math.round(Math.max(...win(h.precipitation_probability, i))), mm: Math.round(win(h.precipitation, i).reduce((a, b) => a + b, 0) * 10) / 10, w: Math.round(Math.max(...win(h.wind_speed_10m, i))), d: h.wind_direction_10m[i], g: Math.round(Math.max(...win(h.wind_gusts_10m, i))), sf: Math.round(win(h.snowfall, i).reduce((a, b) => a + b, 0) * 10) / 10}; });
+      return {yest: pick(0), today: pick(1)};
+    }));
+  } catch (e) { WX = false; }
+  renderWeather();
+}
+
+function drawMap(){
+  const svg = $('map'); if (!MAP || !ED || !svg.isConnected) return;
+  const places = ED.places || [];
+  const my = lat => { lat = Math.max(Math.min(lat, 84), -84); return 180 / Math.PI * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); };
+  const pts = places.map(p => [p.lon, -my(p.lat)]);
+  const W = svg.clientWidth || 600, H = svg.clientHeight || W * 0.75, asp = W / H;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  let cx = 2, cy = -52, hw = 14;
+  if (pts.length) {
+    cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    hw = Math.max((Math.max(...xs) - Math.min(...xs)) / 2 + 4.5, ((Math.max(...ys) - Math.min(...ys)) / 2 + 3.5) * asp, 7);
+  }
+  const hh = hw / asp, k = 2 * hw / W;
+  svg.setAttribute('viewBox', `${cx - hw} ${cy - hh} ${2 * hw} ${2 * hh}`);
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  svg.innerHTML = `<path d="${MAP.land}" fill="var(--land)" stroke="#9fb6cf" stroke-width="0.8" vector-effect="non-scaling-stroke"/><path d="${MAP.borders}" fill="none" stroke="#b7c9de" stroke-width="0.8" vector-effect="non-scaling-stroke"/>`;
+  const ns = 'http://www.w3.org/2000/svg', mineIdx = myPlace();
+  places.forEach((p, i) => {
+    const [x, y] = pts[i], mine = i === mineIdx, chosen = i === sel;
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'pin'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `${L(p.city)}: ${(p.people || []).map(mname).join(', ')}`); g.setAttribute('aria-pressed', String(chosen));
+    const ppl = p.people || [], lines = [];
+    for (let j = 0; j < ppl.length; j += 2) lines.push(ppl.slice(j, j + 2));
+    const span = id => `<tspan font-weight="${id === reader ? 800 : 400}" fill="${id === reader ? '#151515' : '#555'}">${esc(mname(id))}</tspan>`;
+    const build = right => { const off = chosen && !mine ? 21 : 15, tx = x + (right ? off : -off) * k, anchor = right ? 'start' : 'end'; g.innerHTML = `<rect rx="${6 * k}" fill="#fff" opacity=".97"/><text x="${tx}" y="${y - 2 * k}" font-size="${15 * k}" font-weight="700" fill="#151515" text-anchor="${anchor}">${esc(L(p.city))}</text>${lines.map((ln, j) => `<text x="${tx}" y="${y + (14 + j * 15) * k}" font-size="${12.5 * k}" text-anchor="${anchor}">${ln.map(span).join(', ')}${j < lines.length - 1 ? ',' : ''}</text>`).join('')}<circle cx="${x}" cy="${y}" r="${22 * k}" fill="transparent"/>${chosen && !mine ? `<circle cx="${x}" cy="${y}" r="${14 * k}" fill="none" stroke="#151515" stroke-width="${2.5 * k}"/>` : ''}<circle cx="${x}" cy="${y}" r="${(mine ? 10 : 8) * k}" fill="${mine ? 'var(--gold)' : '#c8102e'}" stroke="${mine ? '#151515' : '#fff'}" stroke-width="${2.5 * k}"/>`; };
+    const measure = () => { let bx = null; for (const tEl of g.querySelectorAll('text')) { const b = tEl.getBBox(); bx = bx ? {x: Math.min(bx.x, b.x), y: Math.min(bx.y, b.y), x2: Math.max(bx.x2, b.x + b.width), y2: Math.max(bx.y2, b.y + b.height)} : {x: b.x, y: b.y, x2: b.x + b.width, y2: b.y + b.height}; } return bx; };
+    let right = (x - (cx - hw)) / (2 * hw) < 0.5;
+    build(right); svg.appendChild(g);
+    let bx = measure();
+    if (bx && (right ? bx.x2 > cx + hw - 6 * k : bx.x < cx - hw + 6 * k)) { right = !right; build(right); bx = measure(); }
+    if (bx) { const lo = cx - hw + 10 * k, hi = cx + hw - 10 * k, dx = bx.x < lo ? lo - bx.x : bx.x2 > hi ? hi - bx.x2 : 0; if (dx) { for (const tEl of g.querySelectorAll('text')) tEl.setAttribute('x', Number(tEl.getAttribute('x')) + dx); bx = measure(); } }
+    if (bx) { const r = g.querySelector('rect'), pd = 7 * k; r.setAttribute('x', bx.x - pd); r.setAttribute('y', bx.y - pd * 0.7); r.setAttribute('width', bx.x2 - bx.x + 2 * pd); r.setAttribute('height', bx.y2 - bx.y + 1.4 * pd); if (mine || chosen) { r.setAttribute('stroke', mine ? 'var(--gold)' : '#151515'); r.setAttribute('stroke-width', 2 * k); } }
+    const choose = () => { sel = i; renderWeather(); drawMap(); };
+    g.addEventListener('click', choose);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+  });
+}
+
+function renderFact(){
+  const t = T[lang], f = ED.fact;
+  $('fact').innerHTML = f ? `${esc(L(f.text))}${f.source ? `<p class="note">${esc(t.src)}${t.sep}<a href="${esc(f.source)}">${esc(f.sourceName || f.source)}</a></p>` : ''}` : '';
+  $('s-fact').hidden = !f;
+}
+function srcHTML(s){
+  if (!s || !s.length) return '';
+  const t = T[lang];
+  return `<p class="src">${esc(t.srcs)}${esc(t.sep)}${s.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(typeof x.name === 'string' ? x.name : L(x.name))}</a>`).join(' · ')}</p>`;
+}
+function renderFT(){
+  const t = T[lang], f = ED.ft;
+  if (!f) { $('ft').innerHTML = `<p class="note" style="margin:0">${esc(t.ftNone)}</p>`; return; }
+  $('ft').innerHTML = `${f.kicker ? `<div class="lab">${esc(L(f.kicker))}</div>` : ''}<h3>${esc(L(f.title))}</h3>${L(f.paras).map(x => `<p>${esc(x)}</p>`).join('')}${srcHTML(f.sources)}${f.note ? `<p class="note">${esc(L(f.note))}</p>` : ''}`;
+}
+function listHTML(items, withOpinion){
+  const t = T[lang];
+  return items.map(i => `<article>${i.label ? `<div class="lab">${esc(L(i.label))}${withOpinion && i.opinion ? `<span class="op">${esc(t.opinion)}</span>` : ''}</div>` : ''}<h3>${esc(L(i.title))}</h3><p>${esc(L(i.text))}</p>${i.url ? `<p class="src">${i.source ? esc(L(i.source)) + ' · ' : ''}<a href="${esc(i.url)}">${esc(t.read)}</a></p>` : ''}</article>`).join('');
+}
+function lvl(r){
+  const n = num(r.level, r.dp ?? 0), u = (r.unit || '').trim();
+  if (lang === 'fr') return u ? n + '\u202f' + u : n;
+  return u === '$' ? '$' + n : n + u;
+}
+function renderMZ(){
+  const t = T[lang], m = ED.mz;
+  if (!m) { $('s-mz').hidden = true; return; }
+  const art = i => `<article><div class="lab">${esc(L(i.label))}</div><p>${esc(L(i.text))}</p>${srcHTML(i.sources)}</article>`;
+  $('mz').innerHTML = [['world', t.mzWorld], ['france', t.mzFrance]].map(([r, h]) => { const its = (m.items || []).filter(i => (i.region || 'world') === r); return its.length ? `<div class="regbox"><h3 class="reg">${esc(h)}</h3>${its.map(art).join('')}</div>` : ''; }).join('');
+  $('mk').innerHTML = `<thead><tr>${t.mkCols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(m.markets || []).map(r => `<tr><td>${esc(L(r.name))}</td><td>${esc(lvl(r))}</td><td class="${r.chg >= 0 ? 'up' : 'down'}">${r.chg >= 0 ? '+' : '−'}${esc(num(Math.abs(r.chg), 2))}${lang === 'fr' ? '\u202f%' : '%'}</td></tr>`).join('')}</tbody>`;
+  const full = m.online ? (lang === 'fr' ? m.online : 'https://translate.google.com/translate?sl=fr&tl=en&u=' + encodeURIComponent(m.online)) : '';
+  $('mz-src').innerHTML = esc(L(m.source)) + (full ? `<br><a href="${esc(full)}" target="_blank" rel="noopener">${esc(t.mzFull)}</a>` : '');
+}
+function renderMe(){
+  const t = T[lang], p = (ED.personal || {})[reader];
+  $('s-me').hidden = !p;
+  if (!p) return;
+  $('t-me').textContent = t.me(mname(reader));
+  $('me-topic').textContent = L(p.topic);
+  let h = p.intro ? `<p class="intro">${esc(L(p.intro))}</p>` : '';
+  if (p.deals) h += `<div class="scroll"><table class="deals"><thead><tr><th>${esc(t.dealCols[0])}</th><th>${esc(t.dealCols[1])}</th><th>${esc(t.dealCols[2])}</th><th class="v">${esc(t.dealCols[3])}</th></tr></thead><tbody>${p.deals.map(d => `<tr class="${d.hl ? 'hl' : ''}"><td class="d">${esc(fmtDate(d.date, 'short'))}</td><td class="x">${d.url ? `<a href="${esc(d.url)}">${esc(L(d.deal))}</a>` : esc(L(d.deal))}${d.hl ? `<span class="tag">${esc(L(p.hlLabel))}</span>` : ''}</td><td class="ty">${esc(L(d.type))}</td><td class="v">${esc(d.value || t.undisclosed)}</td></tr>`).join('')}</tbody></table></div>`;
+  if (p.items) h += `<div class="list" style="margin-top:${p.deals ? 18 : 0}px">${listHTML(p.items, false)}</div>`;
+  if (p.note) h += `<p class="note" style="margin-top:12px">${esc(L(p.note))}</p>`;
+  $('me').innerHTML = h;
+}
+
+function localSent(){ try { return JSON.parse(localStorage.getItem('qp-sent') || '[]'); } catch (e) { return []; } }
+function renderSent(){ $('sent').innerHTML = PREVIEW ? localSent().map(a => `<div>${esc(fmtDate(a.day))} · ${esc(a.who)}${T[lang].sep}${esc(a.msg)}</div>`).join('') : ''; }
+
+function renderAll(){
+  setStatic();
+  if (!reader || !members().some(m => m.id === reader)) reader = (members()[0] || {}).id || null;
+  $('dateline').textContent = `${fmtDate(ED.date, 'long')}${reader ? ' · ' + T[lang].hello(mname(reader)) : ''}`;
+  if (reader && !$('i-who').value) $('i-who').value = mname(reader);
+  renderReaders(); renderAnn(); renderCom(); renderWeather(); drawMap(); renderFact(); renderFT(); renderMZ(); renderMe(); renderSent();
+  $('f-note').textContent = PREVIEW ? T[lang].sentLocal : '';
+}
+
+let pick = null;
+function showLogin(){
+  $('login').style.display = 'grid'; setStatic();
+  $('lg-who').innerHTML = (CONFIG.members || []).map(m => `<button type="button" data-id="${esc(m.id)}" aria-pressed="${m.id === pick}">${esc(L(m.name))}</button>`).join('');
+}
+
+async function boot(){
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1); $('i-day').value = localISO(tomorrow);
+  setStatic();
+  if (!PREVIEW) {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!token) { showLogin(); return; }
+    try { [MAP, ED] = await Promise.all([fetch('mapdata.json').then(r => r.json()), api('edition')]); } catch (e) { return; }
+    reader = ED.me || reader;
+  }
+  sel = null;
+  renderAll(); loadWx();
+  new ResizeObserver(() => drawMap()).observe($('map'));
+}
+
+for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('qp-lang', lang); } catch (e) {} if (ED) renderAll(); else showLogin(); });
+$('reader-btns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; reader = b.dataset.id; sel = null; try { localStorage.setItem('qp-reader', reader); } catch (err) {} $('i-who').value = mname(reader); renderAll(); });
+$('lg-who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.id; for (const x of $('lg-who').children) x.setAttribute('aria-pressed', String(x.dataset.id === pick)); });
+$('send').addEventListener('toggle', () => { $('sendpanel').hidden = !$('send').open; if ($('send').open) $('i-msg').focus(); });
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = {who: $('i-who').value.trim(), day: $('i-day').value, msg: $('i-msg').value.trim()};
+  if (!a.who || !a.day || !a.msg) return;
+  if (PREVIEW) { const s = localSent(); s.push(a); try { localStorage.setItem('qp-sent', JSON.stringify(s)); } catch (err) {} renderSent(); renderAnn(); $('f-note').textContent = T[lang].sentLocal; }
+  else { try { await api('announce', a); $('f-note').textContent = T[lang].sentOk + fmtDate(a.day) + '.'; } catch (err) { $('f-note').textContent = 'Erreur / Error'; return; } }
+  $('i-msg').value = '';
+});
+
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!pick) { $('lg-e').textContent = T[lang].lgName; return; }
+  try {
+    const r = await fetch(`${CONFIG.api}/login`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({member: pick, code: $('lg-c').value.trim()})});
+    if (!r.ok) { $('lg-e').textContent = T[lang].lgErr; return; }
+    token = (await r.json()).token; try { localStorage.setItem('qp-token', token); } catch (err) {}
+    $('login').style.display = 'none'; boot();
+  } catch (err) { $('lg-e').textContent = T[lang].lgErr; }
+});
+
+function b64u(s){ const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+$('b-notif').addEventListener('click', async () => {
+  const t = T[lang], help = $('notif-help');
+  if (PREVIEW) { help.textContent = t.notifPrev; help.style.display = 'block'; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (ios && !standalone) { help.textContent = t.notifIOS; help.style.display = 'block'; return; }
+  try {
+    if (await Notification.requestPermission() !== 'granted') return;
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(CONFIG.vapid || (await (await fetch(`${CONFIG.api}/vapid`)).json()).key)});
+    await api('subscribe', {sub: sub.toJSON(), lang});
+    $('b-notif').textContent = t.notifOn; help.style.display = 'none';
+  } catch (err) { help.textContent = String(err.message || err); help.style.display = 'block'; }
+});
+
+boot();
+}
+</script>
+</body>
+</html>
