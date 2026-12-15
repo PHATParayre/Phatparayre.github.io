@@ -75,7 +75,8 @@ html{overflow-anchor:none}
 .mast.compact .secnav>button{padding:0 9px;gap:4px;font-size:12.5px}.mast.compact .secnav>button svg{width:10px;height:10px}
 .mast.compact .lang button{min-width:36px;padding:0 8px}
 .mast.notrans,.mast.notrans *{transition:none!important}
-.dateline{font-size:17px;font-weight:700;line-height:1.35;color:var(--muted);padding:10px 0}
+.dateline{font-size:17px;font-weight:700;line-height:1.35;color:var(--muted);padding:10px 0;text-align:center}
+.dateline span{display:block}
 #s-ann,#s-map,#s-com,#s-fact,#s-ft,#s-mz,#t-mk,#s-me{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
 @media(max-width:350px){.mast.compact .tagline{display:none}}
 @media(min-width:640px){.secnav{display:block}}
@@ -500,7 +501,7 @@ function renderSent(){ $('sent').innerHTML = PREVIEW ? localSent().map(a => `<di
 function renderAll(){
   setStatic();
   if (!reader || !members().some(m => m.id === reader)) reader = (members()[0] || {}).id || null;
-  $('dateline').textContent = `${fmtDate(ED.date, 'long')}${reader ? ' · ' + T[lang].hello(mname(reader)) : ''}`;
+  $('dateline').innerHTML = `<span>${esc(fmtDate(ED.date, 'long'))}</span>${reader ? `<span>${esc(T[lang].hello(mname(reader)))}</span>` : ''}`;
   if (reader && !$('i-who').value) $('i-who').value = mname(reader);
   renderReaders(); renderAnn(); renderCom(); renderWeather(); drawMap(); renderFact(); renderFT(); renderMZ(); renderMe(); renderSent(); renderDraft(); secLabel();
   $('f-note').textContent = PREVIEW ? T[lang].sentLocal : '';
