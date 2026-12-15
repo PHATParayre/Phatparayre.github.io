@@ -186,8 +186,8 @@ textarea{min-height:88px;resize:vertical}
 </style>
 <section class="front"><div class="wrap"><div class="fp">
   <div class="mapcol" id="s-map"><svg class="map" id="map" role="group" aria-label="Carte"></svg><p class="note maphint" id="maphint"></p></div>
-  <div class="wxcol" aria-live="polite"><div class="kick" id="wx-kick"></div><div class="city" id="wx-city"></div><div class="who" id="wx-who"></div><div id="wx-body"></div><p class="note" id="wx-note"></p></div>
-  <div class="comcol" id="s-com"><div class="kick" id="com-kick">Le groupe WhatsApp</div><h2 id="t-com">Le commentaire du jour</h2><div class="collage" id="collage"></div><p class="comtext" id="comtext"></p><p class="note" id="com-src"></p></div>
+  <div class="wxcol" aria-live="polite"><div class="city" id="wx-city"></div><div class="who" id="wx-who"></div><div id="wx-body"></div><p class="note" id="wx-note"></p></div>
+  <div class="comcol" id="s-com"><h2 id="t-com">Le commentaire du jour</h2><div class="collage" id="collage"></div><p class="comtext" id="comtext"></p><p class="note" id="com-src"></p></div>
 </div></div></section>
 
 <style>
@@ -303,7 +303,7 @@ function setStatic(){
   const t = T[lang];
   document.documentElement.lang = lang;
   document.title = APERCU ? 'PFMTVB Aperçu' : t.brand;
-  for (const [id, k] of [['t-readas','readAs'],['t-ann','ann'],['t-send','send'],['l-who','who'],['l-day','day'],['l-msg','msg'],['b-send','btn'],['maphint','mapHint'],['com-kick','comKick'],['t-com','com'],['t-fact','fact'],['t-ft','ft'],['t-mz','mz'],['t-mk','mk'],['credits','credits'],['lg-name','lgName'],['lg-code','lgCode'],['lg-b','lgBtn']]) $(id).textContent = t[k];
+  for (const [id, k] of [['t-readas','readAs'],['t-ann','ann'],['t-send','send'],['l-who','who'],['l-day','day'],['l-msg','msg'],['b-send','btn'],['maphint','mapHint'],['t-com','com'],['t-fact','fact'],['t-ft','ft'],['t-mz','mz'],['t-mk','mk'],['credits','credits'],['lg-name','lgName'],['lg-code','lgCode'],['lg-b','lgBtn']]) $(id).textContent = t[k];
   $('map').setAttribute('aria-label', t.map_label);
   for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   $('b-notif').textContent = t.notif; $('b-notif-x').setAttribute('aria-label', t.close);
@@ -362,7 +362,6 @@ function renderWeather(){
   if (sel === null || sel >= places.length) sel = myPlace();
   const p = places[sel], mine = sel === myPlace();
   if (!p) return;
-  $('wx-kick').textContent = mine ? t.wxMine : t.wxThere(L(p.city));
   $('wx-city').textContent = L(p.city);
   $('wx-who').innerHTML = (p.people || []).map(id => id === reader ? `<b>${esc(mname(id))}</b>` : esc(mname(id))).join(', ');
   const anySample = places.some(x => x.sample);
@@ -463,7 +462,7 @@ function srcHTML(s){
 function renderFT(){
   const t = T[lang], f = ED.ft;
   if (!f) { $('ft').innerHTML = `<p class="note" style="margin:0">${esc(t.ftNone)}</p>`; return; }
-  $('ft').innerHTML = `${f.kicker ? `<div class="lab">${esc(L(f.kicker))}</div>` : ''}<h3>${esc(L(f.title))}</h3>${L(f.paras).map(x => `<p>${esc(x)}</p>`).join('')}${srcHTML(f.sources)}${f.note ? `<p class="note">${esc(L(f.note))}</p>` : ''}`;
+  $('ft').innerHTML = `<h3>${esc(L(f.title))}</h3>${L(f.paras).map(x => `<p>${esc(x)}</p>`).join('')}${srcHTML(f.sources)}${f.note ? `<p class="note">${esc(L(f.note))}</p>` : ''}`;
 }
 function listHTML(items, withOpinion){
   const t = T[lang];
