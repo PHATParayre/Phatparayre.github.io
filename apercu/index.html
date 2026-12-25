@@ -90,7 +90,7 @@ html{overflow-anchor:none}
 <header class="mast" id="mast"><div class="wrap">
   <h1 class="logo-h"><img id="logo" class="logo" src="logo.webp" alt="PFMTVB Daily News" width="791" height="300"></h1>
   <div class="secnav"><button type="button" id="b-sec" aria-haspopup="true" aria-expanded="false" aria-controls="secmenu"><span id="t-sec">Rubriques</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="secmenu" id="secmenu" role="menu" hidden></div></div>
-  <div class="lang" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="mtools"><button type="button" class="editbtn" id="b-edit" hidden aria-pressed="false" aria-label="Modifier" title="Modifier"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.9 3.6l3.5 3.5L7 16.5l-4.2.7.7-4.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.2 5.3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="lang" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div></div>
   <p class="tagline"><span>Parayre Family Media</span><span class="tg-bar"> | </span><span>Tout Va Bien</span></p>
   <div class="mdate" id="mdate"></div>
 </div></header>
@@ -112,8 +112,31 @@ html{overflow-anchor:none}
 .draftbar b{font-family:var(--f-head);font-synthesis:none;font-weight:800;font-size:17px;margin-right:6px}
 .draftbar .btn{min-height:44px;background:var(--gold);color:#151515}
 .draftbar .btn:disabled{opacity:.6}
+/* edit mode: pencil next to FR/EN, a bar at the bottom with Cancel / Save, dashed outlines on what can be changed */
+.mtools{grid-area:lang;display:flex;gap:8px;align-items:center;justify-self:end}
+.editbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid var(--ink);border-radius:50%;background:transparent;color:var(--ink)}
+.editbtn svg{width:18px;height:18px}
+.editbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.editbtn[hidden]{display:none}
+.mast.compact .editbtn{width:36px;height:36px}
+.editbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#1b1b1b;color:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.18)}
+.editbar .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.editbar p{margin:0;font-size:14px;line-height:1.35;flex:1 1 220px}
+.editbar .btn{min-height:44px}
+.editbar .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.editbar .btn:not(.ghost){background:var(--gold);color:#151515}
+.editbar .btn:disabled{opacity:.5}
+body.editing{padding-bottom:120px}
+body.editing main a{pointer-events:none}
+body.editing [data-ed],body.editing [data-cap]{outline:1.5px dashed rgba(201,160,40,.95);outline-offset:2px;border-radius:2px;cursor:text;-webkit-user-select:text;user-select:text}
+body.editing [data-ed]:focus,body.editing [data-cap]:focus{outline-style:solid;background:rgba(255,214,102,.14)}
+body.editing .edited{background:rgba(255,214,102,.26)}
+.collage figure.off img{opacity:.35;filter:grayscale(1)}
+.ptoggle{position:absolute;top:6px;right:6px;z-index:1;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-weight:700;font-size:13px}
+.collage figure.off .ptoggle{background:var(--gold);color:#151515}
 </style>
 <div class="draftbar" id="draftbar" hidden><div class="wrap"><p id="draft-msg"></p><button class="btn" type="button" id="b-publish">Publier</button></div></div>
+<div class="editbar" id="editbar" hidden><div class="wrap"><p id="edit-msg"></p><button class="btn ghost" type="button" id="b-edit-cancel">Annuler</button><button class="btn" type="button" id="b-edit-save">Enregistrer</button></div></div>
 
 <style>
 .annbar{background:var(--sun);color:var(--sunink);padding:10px 0}
@@ -143,7 +166,7 @@ textarea{min-height:88px;resize:vertical}
 <div class="annbar" id="s-ann"><div class="wrap"><span class="lab" id="t-ann">Annonces</span><div id="ann"></div><details class="send" id="send"><summary id="t-send" aria-label="Envoyer une annonce" title="Envoyer une annonce"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary></details></div></div>
 <div class="sendpanel" id="sendpanel" hidden><div class="wrap">
 <form id="f">
-  <div class="row2"><label><span id="l-who">De la part de</span><input id="i-who" autocomplete="name" required></label><label><span id="l-day">Pour quel jour ?</span><input id="i-day" type="date" required></label></div>
+  <div class="row2"><label style="display:none"><span id="l-who">De la part de</span><input id="i-who" autocomplete="name"></label><label><span id="l-day">Pour quel jour ?</span><input id="i-day" type="date" required></label></div>
   <label><span id="l-msg">Votre annonce</span><textarea id="i-msg" required></textarea></label>
   <button class="btn" id="b-send">Envoyer</button>
   <p class="note" id="f-note"></p>
@@ -297,8 +320,8 @@ let MAP = null;
 const SAMPLE_WX = null;
 
 const T = {
-fr:{brand:'PFMTVB',bday:n=>`C'est l'anniversaire de ${n} aujourd'hui, pensez à lui écrire !`,bdayYou:n=>`Joyeux anniversaire, ${n} !`,hello:n=>`Bonjour ${n}`,readAs:'Aperçu : lire en tant que',ann:'Annonces',annNone:"Pas d'annonce aujourd'hui.",kinds:{birthday:'Anniversaire',memory:'Souvenir',shoutout:'Annonce',info:'À noter'},from:'de',send:'Envoyer une annonce',who:'De la part de',day:'Pour quel jour ?',msg:'Votre annonce',btn:'Envoyer',sentOk:'Merci ! Votre annonce paraîtra le ',sentLocal:"Aperçu : l'annonce est gardée sur cet appareil. L'envoi à la famille sera branché avec le serveur.",map:'Où est tout le monde ce matin',mapHint:'Touchez un point pour voir la météo de chacun.',wxMine:'La météo chez vous',wxThere:c=>`La météo à ${c}`,back:'← Ma météo',max:'max',feels:'Ressenti',hrs:['9h','12h','15h','18h','21h'],temp:'Temp.',clouds:'Ciel',skyPic:['Dégagé','Éclaircies','Nuageux','Couvert','Pluie','Forte pluie','Neige','Forte neige','Nuit claire','Peu nuageux','Nuageux'],wxWait:'Chargement de la météo…',wxFail:"Météo indisponible pour l'instant.",wxSample:"Exemple dans cet aperçu : dans l'app, la météo se charge en direct.",placesSample:"Positions d'exemple : dans l'app, elles viennent de Find My.",tempTxt:(di,n,s)=>{const tp=[`Nettement plus frais qu'hier (−${n}°)`,`Un peu plus frais qu'hier (−${n}°)`,`Températures proches d'hier`,`Un peu plus doux qu'hier (+${n}°)`,`Nettement plus doux qu'hier (+${n}°)`][di];return s>=0?`${tp}, le vent ayant tourné ${['au nord','au nord-est',"à l'est",'au sud-est','au sud','au sud-ouest',"à l'ouest",'au nord-ouest'][s]}.`:`${tp}.`;},dirOf:['de nord','de nord-est',"d'est",'de sud-est','de sud','de sud-ouest',"d'ouest",'de nord-ouest'],vent(s){return `le vent${s>=0?' '+this.dirOf[s]:''}`;},upto:(w,g)=>`jusqu'à ${w} km/h${g?`, rafales à ${g} km/h`:''}`,windColder(same,s,w,g,f,h){return same?`Mais ça paraîtra plus froid qu'hier : ${this.vent(s)} se renforce (${this.upto(w,g)}) et fera tomber le ressenti à ${f}° vers ${h}.`:`Mais ${this.vent(s)}, qui se renforce (${this.upto(w,g)}), gommera cette douceur : ressenti ${f}° vers ${h}.`;},windMore(s,w,g,f,h){const v=this.vent(s);return `${v[0].toUpperCase()+v.slice(1)}, qui se renforce (${this.upto(w,g)}), accentuera la fraîcheur : ressenti ${f}° vers ${h}.`;},windTurned(colder,w,g,f,h){return colder?`Il se renforce (${this.upto(w,g)}) et accentuera la fraîcheur : ressenti ${f}° vers ${h}.`:`Mais il se renforce (${this.upto(w,g)}) et fera baisser le ressenti : ${f}° vers ${h}.`;},windTurnedWindy(w,g,f,h){return `Il souffle fort (${this.upto(w,g)}) : ressenti ${f}° vers ${h}.`;},windLess:'Le vent faiblit par rapport à hier : le ressenti sera plus proche de la température réelle.',windy(s,w,g,f,h){return `Vent${s>=0?' '+this.dirOf[s]:''} soutenu (${this.upto(w,g)}) : ressenti ${f}° vers ${h}.`;},rain:(ri,p,h,sn)=>(sn?['Pas de neige prévue.',`Quelques flocons possibles (${p} %).`,`Neige probable vers ${h} (${p} %).`]:['Pas de pluie prévue.',`Quelques averses possibles (${p} %).`,`Pluie probable vers ${h} (${p} %).`])[ri],snowL:'Neige',skyShort:['dégagé','éclaircies','nuageux','couvert'],rainL:'Pluie',windL:'Vent km/h',comKick:'Le groupe WhatsApp',com:'Nouvelles de la famille',comSrc:"D'après les messages et les photos d'hier sur le groupe WhatsApp de la famille.",comNone:"Les photos d'hier et leur commentaire apparaîtront ici.",away:'Loin de chez soi',awayIn:(n,c)=>`${n}, à ${c}`,sample:'Exemple',fact:"L'anecdote du jour",src:'Source',ft:'Le grand sujet du jour',ftNone:'Le grand sujet du jour arrivera ici chaque matin.',srcs:'Sources',mz:"Le tour de l'actualité",sec:'Rubriques',secShort:{'s-ann':'Annonces','s-map':'Carte et météo','s-com':'La famille','s-fact':"L'anecdote",'s-ft':'Le grand sujet','s-mz':"L'actualité",'t-mk':'Les marchés','s-me':'Pour toi'},secMap:'La carte et la météo',close:'Fermer',revLab:{ready:'Brouillon',wip:'Brouillon',published:'Publié',none:'Aperçu'},revReady:"Prêt : relisez-le, puis publiez-le. Toute la famille recevra la notification.",revWip:"En préparation : certaines rubriques n'y sont pas encore.",revPub:"La famille a reçu l'édition du jour.",revNone:"Pas encore de brouillon aujourd'hui : voici la dernière édition publiée.",publish:'Publier',publishAsk:"Publier l'édition du jour et prévenir toute la famille ?",publishDone:'Publié : la famille est prévenue.',publishErr:"La publication n'a pas marché. Réessayez dans un instant.",mzBrief:'En bref',mzWorld:'Monde',mzFrance:'France',opinion:'',mk:'Les marchés',mkCols:['Marché','Niveau','Séance'],me:n=>`Pour toi, ${n}`,dealCols:['Date','Opération','Type','Montant'],undisclosed:'n.c.',read:'Lire',notif:'Activer les notifications',notifOn:'Notifications activées',notifWait:'Activation…',notifDenied:'Les notifications sont bloquées sur ce téléphone : autorisez-les dans Réglages › Notifications › PFMTVB, puis touchez à nouveau le bouton.',notifErr:"Les notifications n'ont pas pu être activées",notifNo:'Ce navigateur ne permet pas les notifications.',notifIOS:"Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ». Ouvrez ensuite PFMTVB depuis l'écran d'accueil et revenez ici.",notifPrev:"Les notifications fonctionneront dans l'app installée sur le téléphone.",credits:'Météo : Open-Meteo · Carte : Natural Earth',lgName:'Qui êtes-vous ?',lgCode:'Code famille',lgBtn:'Entrer',lgErr:'Code incorrect.',sep:' : ',map_label:'Carte de la famille'},
-en:{brand:'PFMTVB',bday:n=>`It's ${n}'s birthday today, send a message!`,bdayYou:n=>`Happy birthday, ${n}!`,hello:n=>`Good morning, ${n}`,readAs:'Preview: read as',ann:'Announcements',annNone:'No announcements today.',kinds:{birthday:'Birthday',memory:'Remembering',shoutout:'Shoutout',info:'Note'},from:'from',send:'Send an announcement',who:'From',day:'For which day?',msg:'Your announcement',btn:'Send',sentOk:'Thanks! Your announcement will appear on ',sentLocal:'Preview: the announcement is kept on this device. Sending it to the family will be switched on with the server.',map:'Where everyone is this morning',mapHint:"Tap a dot to see that place's weather.",wxMine:'Your weather',wxThere:c=>`Weather in ${c}`,back:'← My weather',max:'high',feels:'Feels like',hrs:['9am','12pm','3pm','6pm','9pm'],temp:'Temp',clouds:'Sky',skyPic:['Clear','Sunny spells','Cloudy','Overcast','Rain','Heavy rain','Snow','Heavy snow','Clear night','Partly cloudy','Cloudy'],wxWait:'Loading the weather…',wxFail:'Weather unavailable for now.',wxSample:'Example in this preview: in the app, the weather loads live.',placesSample:'Example locations: in the app, they come from Find My.',tempTxt:(di,n,s)=>{const tp=[`Much colder than yesterday (−${n}°)`,`A little colder than yesterday (−${n}°)`,`Much the same temperatures as yesterday`,`A little warmer than yesterday (+${n}°)`,`Much warmer than yesterday (+${n}°)`][di];return s>=0?`${tp}, with the wind now from the ${['north','north-east','east','south-east','south','south-west','west','north-west'][s]}.`:`${tp}.`;},adj:['northerly','north-easterly','easterly','south-easterly','southerly','south-westerly','westerly','north-westerly'],wnd(s){return s>=0?`${/^[aeiou]/.test(this.adj[s])?'an':'a'} ${this.adj[s]} wind`:'the wind';},upto:(w,g)=>`up to ${w} km/h${g?`, gusting to ${g} km/h`:''}`,windColder(same,s,w,g,f,h){return same?`But it will feel colder than yesterday: ${this.wnd(s)} is picking up (${this.upto(w,g)}) and will bring the feels-like down to ${f}° around ${h}.`:`But ${this.wnd(s)} picking up (${this.upto(w,g)}) will cancel out the milder air: feels like ${f}° around ${h}.`;},windMore(s,w,g,f,h){const v=this.wnd(s);return `${v[0].toUpperCase()+v.slice(1)} picking up (${this.upto(w,g)}) will make it feel colder still: ${f}° around ${h}.`;},windTurned(colder,w,g,f,h){return colder?`It is picking up too (${this.upto(w,g)}), making it feel colder still: ${f}° around ${h}.`:`But it is picking up (${this.upto(w,g)}), pulling the feels-like down to ${f}° around ${h}.`;},windTurnedWindy(w,g,f,h){return `It is blowing hard (${this.upto(w,g)}): feels like ${f}° around ${h}.`;},windLess:'The wind is easing compared with yesterday, so it will feel closer to the actual temperature.',windy(s,w,g,f,h){return `Brisk ${s>=0?this.adj[s]+' ':''}wind (${this.upto(w,g)}): feels like ${f}° around ${h}.`;},rain:(ri,p,h,sn)=>(sn?['No snow expected.',`A chance of snow flurries (${p}%).`,`Snow likely around ${h} (${p}%).`]:['No rain expected.',`A chance of showers (${p}%).`,`Rain likely around ${h} (${p}%).`])[ri],snowL:'Snow',skyShort:['clear','sunny spells','cloudy','overcast'],rainL:'Rain',windL:'Wind km/h',comKick:'The WhatsApp group',com:'Family News',comSrc:"From yesterday's messages and photos in the family WhatsApp group.",comNone:"Yesterday's photos and their commentary will appear here.",away:'Away from home',awayIn:(n,c)=>`${n}, in ${c}`,sample:'Example',fact:'Fun fact of the day',src:'Source',ft:"Today's big story",ftNone:"Today's big story will appear here each morning.",srcs:'Sources',mz:'News roundup',sec:'Sections',secShort:{'s-ann':'Announcements','s-map':'Map & weather','s-com':'Family News','s-fact':'Fun fact','s-ft':'Big story','s-mz':'News roundup','t-mk':'Markets','s-me':'For you'},secMap:'Map and weather',close:'Close',revLab:{ready:'Draft',wip:'Draft',published:'Published',none:'Preview'},revReady:"Ready: read it through, then publish it. The whole family will get the notification.",revWip:"Still being prepared: some sections aren't in yet.",revPub:"The family has today's edition.",revNone:"No draft yet today: this is the latest published edition.",publish:'Publish',publishAsk:"Publish today's edition and notify the whole family?",publishDone:'Published: the family has been notified.',publishErr:"Publishing didn't work. Try again in a moment.",mzBrief:'In brief',mzWorld:'World',mzFrance:'France',opinion:'',mk:'Markets',mkCols:['Market','Level','Session'],me:n=>`For you, ${n}`,dealCols:['Date','Deal','Type','Value'],undisclosed:'undisclosed',read:'Read',notif:'Turn on notifications',notifOn:'Notifications on',notifWait:'Turning on…',notifDenied:'Notifications are blocked on this phone: allow them in Settings › Notifications › PFMTVB, then tap the button again.',notifErr:'Notifications could not be turned on',notifNo:'This browser does not support notifications.',notifIOS:'On iPhone: tap Share, then “Add to Home Screen”. Then open PFMTVB from your home screen and come back here.',notifPrev:'Notifications will work in the app installed on the phone.',credits:'Weather: Open-Meteo · Map: Natural Earth',lgName:'Who are you?',lgCode:'Family code',lgBtn:'Enter',lgErr:'Wrong code.',sep:': ',map_label:'Family map'}
+fr:{brand:'PFMTVB',bday:n=>`C'est l'anniversaire de ${n} aujourd'hui, pensez à lui écrire !`,bdayYou:n=>`Joyeux anniversaire, ${n} !`,hello:n=>`Bonjour ${n}`,readAs:'Aperçu : lire en tant que',ann:'Annonces',annNone:"Pas d'annonce aujourd'hui : la famille ne voit pas cette rubrique.",kinds:{birthday:'Anniversaire',memory:'Souvenir',shoutout:'Annonce',info:'À noter'},from:'de',send:'Envoyer une annonce',who:'De la part de',day:'Pour quel jour ?',msg:'Votre annonce',btn:'Envoyer',sentOk:'Merci ! Votre annonce paraîtra le ',sentLocal:"Aperçu : l'annonce est gardée sur cet appareil. L'envoi à la famille sera branché avec le serveur.",map:'Où est tout le monde ce matin',mapHint:'Touchez un point pour voir la météo de chacun.',wxMine:'La météo chez vous',wxThere:c=>`La météo à ${c}`,back:'← Ma météo',max:'max',feels:'Ressenti',hrs:['9h','12h','15h','18h','21h'],temp:'Temp.',clouds:'Ciel',skyPic:['Dégagé','Éclaircies','Nuageux','Couvert','Pluie','Forte pluie','Neige','Forte neige','Nuit claire','Peu nuageux','Nuageux'],wxWait:'Chargement de la météo…',wxFail:"Météo indisponible pour l'instant.",wxSample:"Exemple dans cet aperçu : dans l'app, la météo se charge en direct.",placesSample:"Positions d'exemple : dans l'app, elles viennent de Find My.",tempTxt:(di,n,s)=>{const tp=[`Nettement plus frais qu'hier (−${n}°)`,`Un peu plus frais qu'hier (−${n}°)`,`Températures proches d'hier`,`Un peu plus doux qu'hier (+${n}°)`,`Nettement plus doux qu'hier (+${n}°)`][di];return s>=0?`${tp}, le vent ayant tourné ${['au nord','au nord-est',"à l'est",'au sud-est','au sud','au sud-ouest',"à l'ouest",'au nord-ouest'][s]}.`:`${tp}.`;},dirOf:['de nord','de nord-est',"d'est",'de sud-est','de sud','de sud-ouest',"d'ouest",'de nord-ouest'],vent(s){return `le vent${s>=0?' '+this.dirOf[s]:''}`;},upto:(w,g)=>`jusqu'à ${w} km/h${g?`, rafales à ${g} km/h`:''}`,windColder(same,s,w,g,f,h){return same?`Mais ça paraîtra plus froid qu'hier : ${this.vent(s)} se renforce (${this.upto(w,g)}) et fera tomber le ressenti à ${f}° vers ${h}.`:`Mais ${this.vent(s)}, qui se renforce (${this.upto(w,g)}), gommera cette douceur : ressenti ${f}° vers ${h}.`;},windMore(s,w,g,f,h){const v=this.vent(s);return `${v[0].toUpperCase()+v.slice(1)}, qui se renforce (${this.upto(w,g)}), accentuera la fraîcheur : ressenti ${f}° vers ${h}.`;},windTurned(colder,w,g,f,h){return colder?`Il se renforce (${this.upto(w,g)}) et accentuera la fraîcheur : ressenti ${f}° vers ${h}.`:`Mais il se renforce (${this.upto(w,g)}) et fera baisser le ressenti : ${f}° vers ${h}.`;},windTurnedWindy(w,g,f,h){return `Il souffle fort (${this.upto(w,g)}) : ressenti ${f}° vers ${h}.`;},windLess:'Le vent faiblit par rapport à hier : le ressenti sera plus proche de la température réelle.',windy(s,w,g,f,h){return `Vent${s>=0?' '+this.dirOf[s]:''} soutenu (${this.upto(w,g)}) : ressenti ${f}° vers ${h}.`;},rain:(ri,p,h,sn)=>(sn?['Pas de neige prévue.',`Quelques flocons possibles (${p} %).`,`Neige probable vers ${h} (${p} %).`]:['Pas de pluie prévue.',`Quelques averses possibles (${p} %).`,`Pluie probable vers ${h} (${p} %).`])[ri],snowL:'Neige',skyShort:['dégagé','éclaircies','nuageux','couvert'],rainL:'Pluie',windL:'Vent km/h',comKick:'Le groupe WhatsApp',com:'Nouvelles de la famille',comSrc:"D'après les messages et les photos d'hier sur le groupe WhatsApp de la famille.",comNone:"Les photos d'hier et leur commentaire apparaîtront ici.",away:'Loin de chez soi',awayIn:(n,c)=>`${n}, à ${c}`,sample:'Exemple',fact:"L'anecdote du jour",src:'Source',ft:'Le grand sujet du jour',ftNone:'Le grand sujet du jour arrivera ici chaque matin.',srcs:'Sources',mz:"Le tour de l'actualité",sec:'Rubriques',secShort:{'s-ann':'Annonces','s-map':'Carte et météo','s-com':'La famille','s-fact':"L'anecdote",'s-ft':'Le grand sujet','s-mz':"L'actualité",'t-mk':'Les marchés','s-me':'Pour toi'},secMap:'La carte et la météo',close:'Fermer',revLab:{ready:'Brouillon',wip:'Brouillon',published:'Publié',none:'Aperçu'},revReady:"Prêt : relisez-le, puis publiez-le. Toute la famille recevra la notification.",revWip:"En préparation : certaines rubriques n'y sont pas encore.",revPub:"La famille a reçu l'édition du jour.",revNone:"Pas encore de brouillon aujourd'hui : voici la dernière édition publiée.",publish:'Publier',publishAsk:"Publier l'édition du jour et prévenir toute la famille ?",publishDone:'Publié : la famille est prévenue.',publishErr:"La publication n'a pas marché. Réessayez dans un instant.",mzBrief:'En bref',mzWorld:'Monde',mzFrance:'France',opinion:'',mk:'Les marchés',mkCols:['Marché','Niveau','Séance'],me:n=>`Pour toi, ${n}`,dealCols:['Date','Opération','Type','Montant'],undisclosed:'n.c.',read:'Lire',notif:'Activer les notifications',notifOn:'Notifications activées',notifWait:'Activation…',notifDenied:'Les notifications sont bloquées sur ce téléphone : autorisez-les dans Réglages › Notifications › PFMTVB, puis touchez à nouveau le bouton.',notifErr:"Les notifications n'ont pas pu être activées",notifNo:'Ce navigateur ne permet pas les notifications.',notifIOS:"Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ». Ouvrez ensuite PFMTVB depuis l'écran d'accueil et revenez ici.",notifPrev:"Les notifications fonctionneront dans l'app installée sur le téléphone.",credits:'Météo : Open-Meteo · Carte : Natural Earth',lgName:'Qui êtes-vous ?',lgCode:'Code famille',lgBtn:'Entrer',lgErr:'Code incorrect.',sep:' : ',map_label:'Carte de la famille',edit:'Modifier',editOn:'Modification\u202f: touchez un texte pour le corriger, ou Masquer / Afficher sur une photo.',editSave:'Enregistrer',editCancel:'Annuler',editSaving:'Enregistrement…',editSaved:'Modifications enregistrées.',editErr:"L'enregistrement n'a pas marché. Réessayez.",editAsk:'Abandonner vos modifications\u202f?',editN:n=>n?`${n} modification${n>1?'s':''} en attente.`:'',picShow:'Afficher',picHide:'Masquer',pushLab:'Notification\u202f: '},
+en:{brand:'PFMTVB',bday:n=>`It's ${n}'s birthday today, send a message!`,bdayYou:n=>`Happy birthday, ${n}!`,hello:n=>`Good morning, ${n}`,readAs:'Preview: read as',ann:'Announcements',annNone:"No announcements today: the family won't see this section.",kinds:{birthday:'Birthday',memory:'Remembering',shoutout:'Shoutout',info:'Note'},from:'from',send:'Send an announcement',who:'From',day:'For which day?',msg:'Your announcement',btn:'Send',sentOk:'Thanks! Your announcement will appear on ',sentLocal:'Preview: the announcement is kept on this device. Sending it to the family will be switched on with the server.',map:'Where everyone is this morning',mapHint:"Tap a dot to see that place's weather.",wxMine:'Your weather',wxThere:c=>`Weather in ${c}`,back:'← My weather',max:'high',feels:'Feels like',hrs:['9am','12pm','3pm','6pm','9pm'],temp:'Temp',clouds:'Sky',skyPic:['Clear','Sunny spells','Cloudy','Overcast','Rain','Heavy rain','Snow','Heavy snow','Clear night','Partly cloudy','Cloudy'],wxWait:'Loading the weather…',wxFail:'Weather unavailable for now.',wxSample:'Example in this preview: in the app, the weather loads live.',placesSample:'Example locations: in the app, they come from Find My.',tempTxt:(di,n,s)=>{const tp=[`Much colder than yesterday (−${n}°)`,`A little colder than yesterday (−${n}°)`,`Much the same temperatures as yesterday`,`A little warmer than yesterday (+${n}°)`,`Much warmer than yesterday (+${n}°)`][di];return s>=0?`${tp}, with the wind now from the ${['north','north-east','east','south-east','south','south-west','west','north-west'][s]}.`:`${tp}.`;},adj:['northerly','north-easterly','easterly','south-easterly','southerly','south-westerly','westerly','north-westerly'],wnd(s){return s>=0?`${/^[aeiou]/.test(this.adj[s])?'an':'a'} ${this.adj[s]} wind`:'the wind';},upto:(w,g)=>`up to ${w} km/h${g?`, gusting to ${g} km/h`:''}`,windColder(same,s,w,g,f,h){return same?`But it will feel colder than yesterday: ${this.wnd(s)} is picking up (${this.upto(w,g)}) and will bring the feels-like down to ${f}° around ${h}.`:`But ${this.wnd(s)} picking up (${this.upto(w,g)}) will cancel out the milder air: feels like ${f}° around ${h}.`;},windMore(s,w,g,f,h){const v=this.wnd(s);return `${v[0].toUpperCase()+v.slice(1)} picking up (${this.upto(w,g)}) will make it feel colder still: ${f}° around ${h}.`;},windTurned(colder,w,g,f,h){return colder?`It is picking up too (${this.upto(w,g)}), making it feel colder still: ${f}° around ${h}.`:`But it is picking up (${this.upto(w,g)}), pulling the feels-like down to ${f}° around ${h}.`;},windTurnedWindy(w,g,f,h){return `It is blowing hard (${this.upto(w,g)}): feels like ${f}° around ${h}.`;},windLess:'The wind is easing compared with yesterday, so it will feel closer to the actual temperature.',windy(s,w,g,f,h){return `Brisk ${s>=0?this.adj[s]+' ':''}wind (${this.upto(w,g)}): feels like ${f}° around ${h}.`;},rain:(ri,p,h,sn)=>(sn?['No snow expected.',`A chance of snow flurries (${p}%).`,`Snow likely around ${h} (${p}%).`]:['No rain expected.',`A chance of showers (${p}%).`,`Rain likely around ${h} (${p}%).`])[ri],snowL:'Snow',skyShort:['clear','sunny spells','cloudy','overcast'],rainL:'Rain',windL:'Wind km/h',comKick:'The WhatsApp group',com:'Family News',comSrc:"From yesterday's messages and photos in the family WhatsApp group.",comNone:"Yesterday's photos and their commentary will appear here.",away:'Away from home',awayIn:(n,c)=>`${n}, in ${c}`,sample:'Example',fact:'Fun fact of the day',src:'Source',ft:"Today's big story",ftNone:"Today's big story will appear here each morning.",srcs:'Sources',mz:'News roundup',sec:'Sections',secShort:{'s-ann':'Announcements','s-map':'Map & weather','s-com':'Family News','s-fact':'Fun fact','s-ft':'Big story','s-mz':'News roundup','t-mk':'Markets','s-me':'For you'},secMap:'Map and weather',close:'Close',revLab:{ready:'Draft',wip:'Draft',published:'Published',none:'Preview'},revReady:"Ready: read it through, then publish it. The whole family will get the notification.",revWip:"Still being prepared: some sections aren't in yet.",revPub:"The family has today's edition.",revNone:"No draft yet today: this is the latest published edition.",publish:'Publish',publishAsk:"Publish today's edition and notify the whole family?",publishDone:'Published: the family has been notified.',publishErr:"Publishing didn't work. Try again in a moment.",mzBrief:'In brief',mzWorld:'World',mzFrance:'France',opinion:'',mk:'Markets',mkCols:['Market','Level','Session'],me:n=>`For you, ${n}`,dealCols:['Date','Deal','Type','Value'],undisclosed:'undisclosed',read:'Read',notif:'Turn on notifications',notifOn:'Notifications on',notifWait:'Turning on…',notifDenied:'Notifications are blocked on this phone: allow them in Settings › Notifications › PFMTVB, then tap the button again.',notifErr:'Notifications could not be turned on',notifNo:'This browser does not support notifications.',notifIOS:'On iPhone: tap Share, then “Add to Home Screen”. Then open PFMTVB from your home screen and come back here.',notifPrev:'Notifications will work in the app installed on the phone.',credits:'Weather: Open-Meteo · Map: Natural Earth',lgName:'Who are you?',lgCode:'Family code',lgBtn:'Enter',lgErr:'Wrong code.',sep:': ',map_label:'Family map',edit:'Edit',editOn:'Editing: tap any text to change it, or Hide / Show on a picture.',editSave:'Save',editCancel:'Cancel',editSaving:'Saving…',editSaved:'Changes saved.',editErr:"Saving didn't work. Try again.",editAsk:'Discard your changes?',editN:n=>n?`${n} change${n>1?'s':''} waiting.`:'',picShow:'Show',picHide:'Hide',pushLab:'Notification: '}
 };
 
 const $ = id => document.getElementById(id);
@@ -364,16 +387,18 @@ const ART = {
 
 function renderCom(){
   const t = T[lang], c = ED.comment;
-  const pics = (c && c.photos) || [];
-  if (!c || (!pics.length && !c.text)) { $('collage').innerHTML = ''; $('comtext').textContent = t.comNone; $('com-src').textContent = ''; return; }
-  $('collage').innerHTML = pics.slice(0, 3).map((p, i) => `<figure>${p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.caption))}" loading="lazy">` : (ART[p.art] || ART.dusk)(i)}${p.caption || p.from ? `<figcaption>${esc(L(p.caption))}${p.from ? ' · ' + esc(p.from) : ''}</figcaption>` : ''}</figure>`).join('');
+  // every picture that is switched on; in edit mode, every picture of the day with a Show / Hide button and an editable caption
+  const pool = editing && ED.photoPool ? ED.photoPool : null;
+  const pics = pool || (c && c.photos) || [];
+  if ((!c && !pool) || (!pics.length && !(c && c.text))) { $('collage').innerHTML = ''; $('comtext').textContent = t.comNone; $('com-src').textContent = ''; return; }
+  $('collage').innerHTML = pics.map((p, i) => `<figure${pool && p.hidden ? ' class="off"' : ''}>${p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.caption))}" loading="lazy">` : (ART[p.art] || ART.dusk)(i)}${pool ? `<button type="button" class="ptoggle" data-pid="${esc(p.id)}">${esc(p.hidden ? t.picShow : t.picHide)}</button>` : ''}${p.caption || p.from ? `<figcaption${pool ? ` data-cap="${esc(p.id)}"` : ''}>${esc(L(p.caption))}${p.from ? ' · ' + esc(p.from) : ''}</figcaption>` : ''}</figure>`).join('');
   // portrait photos (phone pictures, video stills) keep a portrait frame instead of being cut to 4:3
   for (const img of $('collage').querySelectorAll('img')) {
     const fit = () => { if (img.naturalHeight > img.naturalWidth * 1.05) img.closest('figure').classList.add('tall'); };
     if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit, {once: true});
   }
-  $('comtext').textContent = L(c.text);
-  $('com-src').innerHTML = `${esc(t.comSrc)}${c.sample ? ` <span class="tagx">${esc(t.sample)}</span>` : ''}`;
+  $('comtext').innerHTML = `<span${ed(['comment', 'text', lang])}>${esc(L(c ? c.text : ''))}</span>`;
+  $('com-src').innerHTML = `${esc(t.comSrc)}${c && c.sample ? ` <span class="tagx">${esc(t.sample)}</span>` : ''}`;
 }
 
 function cloudIdx(c){ return c < 20 ? 0 : c < 50 ? 1 : c < 85 ? 2 : 3; }
@@ -519,7 +544,7 @@ function drawMap(){
 
 function renderFact(){
   const t = T[lang], f = ED.fact;
-  $('fact').innerHTML = f ? `${esc(L(f.text))}${f.source ? `<p class="note">${esc(t.src)}${t.sep}<a href="${esc(f.source)}">${esc(f.sourceName || f.source)}</a></p>` : ''}` : '';
+  $('fact').innerHTML = f ? `<span${ed(['fact', 'text', lang])}>${esc(L(f.text))}</span>${f.source ? `<p class="note">${esc(t.src)}${t.sep}<a href="${esc(f.source)}">${esc(f.sourceName || f.source)}</a></p>` : ''}` : '';
   $('s-fact').hidden = !f;
 }
 function srcHTML(s){
@@ -530,11 +555,11 @@ function srcHTML(s){
 function renderFT(){
   const t = T[lang], f = ED.ft;
   if (!f) { $('ft').innerHTML = `<p class="note" style="margin:0">${esc(t.ftNone)}</p>`; return; }
-  $('ft').innerHTML = `<h3>${esc(L(f.title))}</h3>${L(f.paras).map(x => `<p>${esc(x)}</p>`).join('')}${srcHTML(f.sources)}${f.note ? `<p class="note">${esc(L(f.note))}</p>` : ''}`;
+  $('ft').innerHTML = `<h3${ed(['ft', 'title', lang])}>${esc(L(f.title))}</h3>${L(f.paras).map((x, n) => `<p${ed(['ft', 'paras', lang, n])}>${esc(x)}</p>`).join('')}${srcHTML(f.sources)}${f.note ? `<p class="note">${esc(L(f.note))}</p>` : ''}`;
 }
-function listHTML(items, withOpinion){
-  const t = T[lang];
-  return items.map(i => `<article>${i.label ? `<div class="lab">${esc(L(i.label))}${withOpinion && i.opinion ? `<span class="op">${esc(t.opinion)}</span>` : ''}</div>` : ''}<h3>${esc(L(i.title))}</h3><p>${esc(L(i.text))}</p>${i.url ? `<p class="src">${i.source ? esc(L(i.source)) + ' · ' : ''}<a href="${esc(i.url)}">${esc(t.read)}</a></p>` : ''}</article>`).join('');
+function listHTML(items, withOpinion, base){
+  const t = T[lang], e = (n, k) => base ? ed([...base, n, k, lang]) : '';
+  return items.map((i, n) => `<article>${i.label ? `<div class="lab"><span${e(n, 'label')}>${esc(L(i.label))}</span>${withOpinion && i.opinion ? `<span class="op">${esc(t.opinion)}</span>` : ''}</div>` : ''}<h3${e(n, 'title')}>${esc(L(i.title))}</h3><p${e(n, 'text')}>${esc(L(i.text))}</p>${i.url ? `<p class="src">${i.source ? esc(L(i.source)) + ' · ' : ''}<a href="${esc(i.url)}">${esc(t.read)}</a></p>` : ''}</article>`).join('');
 }
 function lvl(r){
   const n = num(r.level, r.dp ?? 0), u = (r.unit || '').trim();
@@ -544,8 +569,8 @@ function lvl(r){
 function renderMZ(){
   const t = T[lang], m = ED.mz;
   if (!m) { $('s-mz').hidden = true; return; }
-  const art = i => `<article><div class="lab">${esc(L(i.label))}</div><p>${esc(L(i.text))}</p>${srcHTML(i.sources)}</article>`;
-  $('mz').innerHTML = [['world', t.mzWorld], ['france', t.mzFrance]].map(([r, h]) => { const its = (m.items || []).filter(i => (i.region || 'world') === r); return its.length ? `<div class="regbox"><h3 class="reg">${esc(h)}</h3>${its.map(art).join('')}</div>` : ''; }).join('');
+  const art = ([i, n]) => `<article><div class="lab"${ed(['mz', 'items', n, 'label', lang])}>${esc(L(i.label))}</div><p${ed(['mz', 'items', n, 'text', lang])}>${esc(L(i.text))}</p>${srcHTML(i.sources)}</article>`;
+  $('mz').innerHTML = [['world', t.mzWorld], ['france', t.mzFrance]].map(([r, h]) => { const its = (m.items || []).map((i, n) => [i, n]).filter(([i]) => (i.region || 'world') === r); return its.length ? `<div class="regbox"><h3 class="reg">${esc(h)}</h3>${its.map(art).join('')}</div>` : ''; }).join('');
   $('mk').innerHTML = `<thead><tr>${t.mkCols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(m.markets || []).map(r => `<tr><td>${esc(L(r.name))}</td><td>${esc(lvl(r))}</td><td class="${r.chg >= 0 ? 'up' : 'down'}">${r.chg >= 0 ? '+' : '−'}${esc(num(Math.abs(r.chg), 2))}${lang === 'fr' ? '\u202f%' : '%'}</td></tr>`).join('')}</tbody>`;
   $('mz-src').innerHTML = esc(L(m.source));
 }
@@ -555,9 +580,9 @@ function renderMe(){
   if (!p) return;
   $('t-me').textContent = t.me(mname(reader));
   $('me-topic').textContent = L(p.topic);
-  let h = p.intro ? `<p class="intro">${esc(L(p.intro))}</p>` : '';
-  if (p.deals) h += `<div class="scroll"><table class="deals"><thead><tr><th>${esc(t.dealCols[0])}</th><th>${esc(t.dealCols[1])}</th><th>${esc(t.dealCols[2])}</th><th class="v">${esc(t.dealCols[3])}</th></tr></thead><tbody>${p.deals.map(d => `<tr class="${d.hl ? 'hl' : ''}"><td class="d">${esc(fmtDate(d.date, 'short'))}</td><td class="x">${d.url ? `<a href="${esc(d.url)}">${esc(L(d.deal))}</a>` : esc(L(d.deal))}${d.hl ? `<span class="tag">${esc(L(p.hlLabel))}</span>` : ''}</td><td class="ty">${esc(L(d.type))}</td><td class="v">${esc(d.value || t.undisclosed)}</td></tr>`).join('')}</tbody></table></div>`;
-  if (p.items) h += `<div class="list" style="margin-top:${p.deals ? 18 : 0}px">${listHTML(p.items, false)}</div>`;
+  let h = p.intro ? `<p class="intro"${ed(['personal', reader, 'intro', lang])}>${esc(L(p.intro))}</p>` : '';
+  if (p.deals) h += `<div class="scroll"><table class="deals"><thead><tr><th>${esc(t.dealCols[0])}</th><th>${esc(t.dealCols[1])}</th><th>${esc(t.dealCols[2])}</th><th class="v">${esc(t.dealCols[3])}</th></tr></thead><tbody>${p.deals.map((d, n) => `<tr class="${d.hl ? 'hl' : ''}"><td class="d">${esc(fmtDate(d.date, 'short'))}</td><td class="x">${editing ? `<span${ed(['personal', reader, 'deals', n, 'deal', lang])}>${esc(L(d.deal))}</span>` : d.url ? `<a href="${esc(d.url)}">${esc(L(d.deal))}</a>` : esc(L(d.deal))}${d.hl ? `<span class="tag">${esc(L(p.hlLabel))}</span>` : ''}</td><td class="ty"${ed(['personal', reader, 'deals', n, 'type', lang])}>${esc(L(d.type))}</td><td class="v">${esc(d.value || t.undisclosed)}</td></tr>`).join('')}</tbody></table></div>`;
+  if (p.items) h += `<div class="list" style="margin-top:${p.deals ? 18 : 0}px">${listHTML(p.items, false, ['personal', reader, 'items'])}</div>`;
   if (p.note) h += `<p class="note" style="margin-top:12px">${esc(L(p.note))}</p>`;
   $('me').innerHTML = h;
 }
@@ -565,13 +590,68 @@ function renderMe(){
 function localSent(){ try { return JSON.parse(localStorage.getItem('qp-sent') || '[]'); } catch (e) { return []; } }
 function renderSent(){ $('sent').innerHTML = PREVIEW ? localSent().map(a => `<div>${esc(fmtDate(a.day))} · ${esc(a.who)}${T[lang].sep}${esc(a.msg)}</div>`).join('') : ''; }
 
+// Edit mode (Aperçu only): Archibald corrects the wording of today's draft and picks which pictures are shown, before publishing.
+let editing = false;
+const dirty = new Map(), picEdits = new Map();
+const ed = p => editing ? ` data-ed="${esc(JSON.stringify(p))}"` : '';
+const canEdit = () => !!(APERCU && ED && ED.review && (ED.review.state === 'ready' || ED.review.state === 'wip'));
+function edSet(path, v){ let o = ED; for (const k of path.slice(0, -1)) { o = o ? o[k] : null; if (!o || typeof o !== 'object') return false; } const k = path[path.length - 1]; if (typeof o[k] !== 'string') return false; o[k] = v; return true; }
+// French typography for what Archibald types: a narrow no-break space before : ; ? ! % and inside « »
+function frTypo(s){ return String(s).replace(/[ \u00a0]+([:;?!%])/g, '\u202f$1').replace(/«(?!\u202f)[ \u00a0]*/g, '«\u202f').replace(/([^\u202f])[ \u00a0]*»/g, '$1\u202f»'); }
+const editCount = () => dirty.size + picEdits.size;
+function renderEditBar(){
+  const t = T[lang], b = $('b-edit');
+  b.hidden = !canEdit(); b.setAttribute('aria-pressed', String(editing)); b.setAttribute('aria-label', t.edit); b.title = t.edit;
+  document.body.classList.toggle('editing', editing);
+  $('editbar').hidden = !editing;
+  if (!editing) return;
+  $('edit-msg').textContent = [t.editOn, t.editN(editCount())].filter(Boolean).join(' ');
+  $('b-edit-cancel').textContent = t.editCancel; $('b-edit-save').textContent = t.editSave; $('b-edit-save').disabled = !editCount();
+}
+function wireEditing(){
+  if (!editing) return;
+  for (const el of document.querySelectorAll('[data-ed], [data-cap]')) {
+    if (el.dataset.wired) continue;
+    el.dataset.wired = '1';
+    el.contentEditable = 'plaintext-only'; if (el.contentEditable !== 'plaintext-only') el.contentEditable = 'true';
+    if (el.dataset.ed ? dirty.has(el.dataset.ed) : (picEdits.get(Number(el.dataset.cap)) || {}).caption) el.classList.add('edited');
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+    el.addEventListener('paste', e => { e.preventDefault(); const s = ((e.clipboardData && e.clipboardData.getData('text/plain')) || '').replace(/[\r\n\t]+/g, ' '); document.execCommand('insertText', false, s); });
+    el.addEventListener('input', () => {
+      const v = el.textContent.replace(/[\r\n\t]+/g, ' ').trim();
+      if (el.dataset.ed) { const path = JSON.parse(el.dataset.ed); if (edSet(path, v)) { dirty.set(el.dataset.ed, {path, value: v}); el.classList.add('edited'); } }
+      else { const id = Number(el.dataset.cap), p = (ED.photoPool || []).find(x => x.id === id); if (p) { p.caption = {...(p.caption || {}), [lang]: v}; picEdits.set(id, {...(picEdits.get(id) || {id}), caption: p.caption}); el.classList.add('edited'); } }
+      renderEditBar();
+    });
+  }
+}
+async function leaveEdit(){
+  if (editCount() && !confirm(T[lang].editAsk)) return;
+  editing = false; dirty.clear(); picEdits.clear();
+  try { ED = await getEdition(); } catch (e) {}
+  renderAll();
+}
+async function saveEdits(){
+  const t = T[lang];
+  if (!editCount()) return;
+  const changes = [...dirty.values()].map(c => ({path: c.path, value: c.path.includes('fr') ? frTypo(c.value) : c.value}));
+  const photos = [...picEdits.values()].map(p => p.caption ? {...p, caption: {fr: frTypo(p.caption.fr || ''), en: p.caption.en || ''}} : p);
+  $('b-edit-save').disabled = true; $('edit-msg').textContent = t.editSaving;
+  try {
+    await api('draft-edit', {changes, photos});
+    editing = false; dirty.clear(); picEdits.clear();
+    ED = await getEdition(); renderAll();
+    $('draft-msg').insertAdjacentHTML('afterbegin', `<b>${esc(t.editSaved)}</b> `);
+  } catch (e) { $('b-edit-save').disabled = false; $('edit-msg').textContent = t.editErr; }
+}
+
 function renderAll(){
   setStatic();
   if (!reader || !members().some(m => m.id === reader)) reader = (members()[0] || {}).id || null;
   $('mdate').textContent = fmtDate(ED.date, 'long');
   $('dateline').textContent = reader ? T[lang].hello(mname(reader)) : '';
   if (reader && !$('i-who').value) $('i-who').value = mname(reader);
-  renderReaders(); renderAnn(); renderCom(); renderWeather(); drawMap(); renderFact(); renderFT(); renderMZ(); renderMe(); renderSent(); renderDraft(); secLabel();
+  renderReaders(); renderAnn(); renderCom(); renderWeather(); drawMap(); renderFact(); renderFT(); renderMZ(); renderMe(); renderSent(); renderDraft(); secLabel(); renderEditBar(); wireEditing();
   $('f-note').textContent = PREVIEW ? T[lang].sentLocal : '';
 }
 
@@ -583,6 +663,7 @@ async function getEdition(){
 function renderDraft(note){
   const r = APERCU && ED && ED.review, t = T[lang];
   $('draftbar').hidden = !r && !note;
+  if (editing) { $('draftbar').hidden = false; $('draft-msg').innerHTML = `<b>${esc(t.pushLab)}</b><span${ed(['push', lang])}>${esc(L(ED.push))}</span>`; $('b-publish').hidden = true; return; }
   if (note) { $('draft-msg').textContent = note; $('b-publish').hidden = true; return; }
   if (!r) return;
   const msg = {ready: t.revReady, wip: t.revWip, published: t.revPub, none: t.revNone}[r.state] || '';
@@ -678,10 +759,19 @@ for (const b of document.querySelectorAll('.lang button')) b.addEventListener('c
 $('reader-btns').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; reader = b.dataset.id; sel = null; try { localStorage.setItem('qp-reader', reader); } catch (err) {} $('i-who').value = mname(reader); renderAll(); });
 $('lg-who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.id; for (const x of $('lg-who').children) x.setAttribute('aria-pressed', String(x.dataset.id === pick)); });
 $('send').addEventListener('toggle', () => { $('sendpanel').hidden = !$('send').open; if ($('send').open) $('i-msg').focus(); });
+$('b-edit').addEventListener('click', () => { if (editing) { leaveEdit(); return; } if (!canEdit()) return; editing = true; dirty.clear(); picEdits.clear(); renderAll(); });
+$('b-edit-cancel').addEventListener('click', () => leaveEdit());
+$('b-edit-save').addEventListener('click', saveEdits);
+$('collage').addEventListener('click', e => {
+  const b = e.target.closest('.ptoggle'); if (!b || !editing) return;
+  const id = Number(b.dataset.pid), p = (ED.photoPool || []).find(x => x.id === id); if (!p) return;
+  p.hidden = !p.hidden; picEdits.set(id, {...(picEdits.get(id) || {id}), hidden: p.hidden});
+  renderCom(); wireEditing(); renderEditBar();
+});
 
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
-  const a = {who: $('i-who').value.trim(), day: $('i-day').value, msg: $('i-msg').value.trim()};
+  const a = {who: mname('archibald'), day: $('i-day').value, msg: $('i-msg').value.trim()}; // announcements always come from Archibald
   if (!a.who || !a.day || !a.msg) return;
   if (PREVIEW) { const s = localSent(); s.push(a); try { localStorage.setItem('qp-sent', JSON.stringify(s)); } catch (err) {} renderSent(); renderAnn(); $('f-note').textContent = T[lang].sentLocal; }
   else { try { await api('announce', a); $('f-note').textContent = T[lang].sentOk + fmtDate(a.day) + '.'; } catch (err) { $('f-note').textContent = 'Erreur / Error'; return; } }
