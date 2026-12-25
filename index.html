@@ -93,7 +93,8 @@ textarea{min-height:88px;resize:vertical}
 #sent{display:grid;gap:6px;margin-top:10px;max-width:640px}
 #sent div{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 12px}
 </style>
-<div class="annbar"><div class="wrap"><span class="lab" id="t-ann">Annonces</span><div id="ann"></div><details class="send" id="send"><summary id="t-send">+ Envoyer une annonce</summary></details></div></div>
+<!-- Announcements come from Archibald only (he adds them in the Aperçu app): no send form here, and the bar only shows on days that have one. -->
+<div class="annbar" id="s-ann" hidden><div class="wrap"><span class="lab" id="t-ann">Annonces</span><div id="ann"></div><details class="send" id="send" hidden style="display:none"><summary id="t-send">+ Envoyer une annonce</summary></details></div></div>
 <div class="sendpanel" id="sendpanel" hidden><div class="wrap">
 <form id="f">
   <div class="row2"><label><span id="l-who">De la part de</span><input id="i-who" autocomplete="name" required></label><label><span id="l-day">Pour quel jour ?</span><input id="i-day" type="date" required></label></div>
@@ -298,6 +299,7 @@ function renderAnn(){
   const t = T[lang], items = (ED.announcements || []).concat(PREVIEW ? localSent().filter(a => a.day === ED.date).map(a => ({kind:'shoutout', text:{fr:a.msg, en:a.msg}, from:a.who})) : []);
   const txt = a => a.person ? (a.person === reader ? t.bdayYou(mname(a.person)) : t.bday(mname(a.person))) : L(a.text);
   $('ann').innerHTML = items.length ? items.map(a => `<span><b>${esc(t.kinds[a.kind] || t.kinds.info)}${t.sep}</b>${esc(txt(a))}${a.from ? ` <i>(${esc(t.from)} ${esc(a.from)})</i>` : ''}${a.sample ? ` <i>· ${esc(t.sample)}</i>` : ''}</span>`).join('') : `<span>${esc(t.annNone)}</span>`;
+  $('s-ann').hidden = !items.length; // no announcement today: the section disappears
 }
 
 const ART = {
@@ -312,7 +314,7 @@ function renderCom(){
   const t = T[lang], c = ED.comment;
   const pics = (c && c.photos) || [];
   if (!c || (!pics.length && !c.text)) { $('collage').innerHTML = ''; $('comtext').textContent = t.comNone; $('com-src').textContent = ''; return; }
-  $('collage').innerHTML = pics.slice(0, 3).map((p, i) => `<figure>${p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.caption))}" loading="lazy">` : (ART[p.art] || ART.dusk)(i)}${p.caption || p.from ? `<figcaption>${esc(L(p.caption))}${p.from ? ' · ' + esc(p.from) : ''}</figcaption>` : ''}</figure>`).join('');
+  $('collage').innerHTML = pics.map((p, i) => `<figure>${p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.caption))}" loading="lazy">` : (ART[p.art] || ART.dusk)(i)}${p.caption || p.from ? `<figcaption>${esc(L(p.caption))}${p.from ? ' · ' + esc(p.from) : ''}</figcaption>` : ''}</figure>`).join('');
   // portrait photos (phone pictures, video stills) keep a portrait frame instead of being cut to 4:3
   for (const img of $('collage').querySelectorAll('img')) {
     const fit = () => { if (img.naturalHeight > img.naturalWidth * 1.05) img.closest('figure').classList.add('tall'); };
